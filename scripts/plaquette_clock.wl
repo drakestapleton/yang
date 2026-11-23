@@ -164,7 +164,8 @@ within[values_, errors_] := MapThread[LessEqual, {Abs[values],3 errors}];
 estimatorOK = And @@ Flatten[(Take[#,7] &) /@ {
   within[diff,diffSE], within[offsetDiff[[1]],offsetSE[[1]]], within[offsetDiff[[2]],offsetSE[[2]]]}];
 fitOK = False; fits = {}; fitText = "";
-If[And @@ Take[resolved[[2]],7] && estimatorOK,
+fitEligible[signals_, agreement_] := TrueQ[signals[[7]] && agreement];
+If[fitEligible[resolved[[2]],estimatorOK],
   fits = windowFit[#,6,fixed[[2]],deleted[[All,2]]] & /@ {3,4};
   If[FreeQ[fits,$Failed],
     delta = fits[[2]]["E"]-fits[[1]]["E"]; deltaSE = jackSE[fits[[2]]["delete"]-fits[[1]]["delete"]];
@@ -174,6 +175,9 @@ If[And @@ Take[resolved[[2]],7] && estimatorOK,
   fitText = "The prespecified signal and estimator checks did not jointly qualify the fit comparison."
 ];
 If[mode == "replay",
+  require[fitEligible[ReplacePart[ConstantArray[True,9],6->False],True] &&
+    !fitEligible[ReplacePart[ConstantArray[True,9],7->False],True] &&
+    !fitEligible[ConstantArray[True,9],False], "lag-six eligibility and estimator controls"];
   (* Exercise the fit independently on a historical supported window. *)
   fit = windowFit[3,5,fixed[[2]],deleted[[All,2]]];
   require[AssociationQ[fit] && Abs[fit["E"]-1.0895441]<10^-6 && Abs[fit["chi2"]-3.7979352]<10^-6,
@@ -231,14 +235,51 @@ require[And @@ Thread[held >= queued] && And @@ Thread[closed >= held] &&
   And @@ Thread[Rest[ordered[[All,1]]] >= Most[ordered[[All,2]]]] &&
   Max[Abs[closed-held-leaseRows[[All,5]]]] <= 2, "overlapping or inconsistent lease times"];
 lastContiguous[row_] := Length[TakeWhile[Rest[row],TrueQ]];
-fmt[x_] := ToString[NumberForm[N[x],{8,2}],OutputForm];
+fmt[x_] := StringTrim[ToString[NumberForm[N[x],{8,2}],OutputForm]];
 timing = "Across "<>ToString[Length[leaseRows]]<>" leases, " <> ToString[occupied]<>
   " occupied GPU seconds and "<>ToString[Round[elapsed]]<>" elapsed seconds from first hold to final close. " <>
   fmt[3600 Length[ids]/occupied]<>" chains per occupied GPU hour. "<>
   ToString[Round[Max[closed]-Min[queued]]]<>" elapsed seconds including the first queue.";
+seriesNames = {"ordinary minus two-level","ordinary minus independent replicas","two-level minus independent replicas"};
+agreementFlags = {within[diff,diffSE], within[offsetDiff[[1]],offsetSE[[1]]], within[offsetDiff[[2]],offsetSE[[2]]]};
+exceptions = Flatten[MapThread[Function[{name,flags},
+  (name <> " at lag " <> ToString[#] & /@ Pick[lags,flags,False])],{seriesNames,agreementFlags}]];
+exceptionText = If[exceptions == {}, "All paired estimator differences were within three paired standard errors on lags 0 through 8.",
+  "Paired differences beyond three standard errors on lags 0 through 8 were " <> StringRiffle[exceptions,", "] <> "."];
+lagText[row_] := Replace[Pick[lags,row,True], {{} -> "none", found_List :> StringRiffle[ToString /@ found,", "]}];
+signalText = "Two-level C(6) was (" <> fmt[10^8 fixed[[2,7]]] <> " \:00b1 " <> fmt[10^8 fixedSE[[2,7]]] <>
+  ") \:00d7 10\:207b\:2078. The estimate divided by its chain standard error was " <> fmt[fixed[[2,7]]/fixedSE[[2,7]]] <> ". " <>
+  "The planning standard error was 2.07 \:00d7 10\:207b\:2078.";
+ranges = "The ordinary estimator resolved lags " <> lagText[resolved[[1]]] <>
+  ". The two-level estimator resolved lags " <> lagText[resolved[[2]]] <>
+  ". Resolution requires a positive estimate greater than three whole-chain standard errors.";
+publicFit = Which[
+  fits === {}, "The signal and estimator checks did not jointly qualify the two periodic fit windows.",
+  MemberQ[fits,$Failed], "A covariance or fitted energy failed the preregistered fit checks in the full sample or a chain deletion.",
+  True, StringRiffle[MapThread[Function[{f,window}, "The "<>window<>" fit gave E = "<>fmt[f["E"]]<>
+    " \:00b1 "<>fmt[f["SE"]]<>" in lattice units (\:03c7\:00b2 = "<>fmt[f["chi2"]]<>", "<>ToString[f["dof"]]<>
+    " degrees of freedom, p = "<>fmt[f["p"]]<>")."],{fits,{"3\:20136","4\:20136"}}]," "] <>
+    " The paired energy shift was "<>fmt[delta]<>" \:00b1 "<>fmt[deltaSE]<>". The allowed two-standard-error interval was \:00b10.20."
+];
 report = StringRiffle[{decision, timing, "Two-level C(6) and chain standard error " <>
   ToString[{fixed[[2,7]],fixedSE[[2,7]]},InputForm],
   "Last contiguous positive lag (ordinary, two-level) " <> ToString[lastContiguous /@ resolved,InputForm],
   "Resolved lags (ordinary, two-level) " <> ToString[Pick[lags,#,True]& /@ resolved,InputForm],
-  "Estimator agreement through lag six " <> ToString[estimatorOK],fitText}, "\n"];
+  "Estimator agreement through lag six " <> ToString[estimatorOK],exceptionText,fitText}, "\n"];
 save["decision.txt",report<>"\n","Text"]; Print[report];
+resultMarkdown = StringRiffle[{
+  "# Wilson plaquette on "<>ToString[Length[ids]]<>" independent chains",
+  "**"<>decision<>"** "<>signalText<>" "<>ranges,
+  publicFit<>" "<>exceptionText,
+  "The periodic SU(2) lattice had 8\:00b3 spatial sites, T = 16 and \:03b2 = 2.30. Each of the "<>ToString[Count[ids,_?EvenQ]]<>" cold and "<>ToString[Count[ids,_?OddQ]]<>" hot chains supplied 768 observations after 1,024 warmup sweeps. Consecutive observations were two outer sweeps apart, with 48 inner sweeps per observation. The cohort uses a fixed offset of 0.6022. The independent-replica subtraction uses all distinct replica pairs and deletes the same whole chain in both estimates. [Preregistration](design.md) \:00b7 [Correlation estimates and paired uncertainties](correlations.tsv)",
+  timing<>" [Lease timings](leases.tsv) \:00b7 [Raw slices and SHA-256 manifest](manifest.tsv) \:00b7 [Per-chain summaries](summaries/)",
+  "![Connected plaquette estimates and independent-replica check at long lags](correlator.png)",
+  "![Paired differences between the methods, with one whole-chain standard error](paired-difference.png)",
+  "## Reproduction",
+  "From the repository root, use the committed summaries and raw files to reproduce the table, figures and decision in an output directory.",
+  "```sh\nd=evidence/plaquette_spectrum/clock64\nwolframscript -file scripts/plaquette_clock.wl campaign \"$d/summaries\" \"$d/raw\" /tmp/yang-clock64-result\n```",
+  "The Omega reducer reads one decompressed chain on standard input. On the pinned Spark host, rebuild it and replay a chain with the commands below.",
+  "```sh\nscripts/run_plaquette_spectrum.sh build-reducer\ngzip -dc \"$d/raw/T16-chain100.tsv.gz\" | build/spectrum/reduce 100 | cmp - \"$d/summaries/T16-chain100.summary\"\n```",
+  "The measurement answers a finite-volume question. The general transfer theorem, located-loop density result and range of the proved physical decay bound are documented separately. [Transfer and decay proofs](transfer.md)"
+}, "\n\n"];
+save["README.md",resultMarkdown<>"\n","Text",CharacterEncoding->"UTF8"];
