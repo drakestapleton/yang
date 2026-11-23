@@ -40,6 +40,17 @@ build)
     mv "$out/spectrum.new" "$out/spectrum"
     sha256sum "$out/spectrum" "$unit"
     ;;
+build-reducer)
+    pin=$(sed -n 's/^omega_mv_commit=//p' PIN)
+    hash=$(sed -n 's/^omc_sha256=//p' PIN)
+    git -C "$omega" show "$pin:seed/out/omc" > "$out/reducer-omc"
+    echo "$hash  $out/reducer-omc" | sha256sum -c -
+    chmod +x "$out/reducer-omc"
+    { echo om2; cat src/ufbi_math.om src/plaquette_reduce.om; } > "$out/reduce.om"
+    "$out/reducer-omc" < "$out/reduce.om" > "$out/reduce.new"
+    chmod +x "$out/reduce.new"
+    mv "$out/reduce.new" "$out/reduce"
+    ;;
 run|batch|check-conditional)
     mode=$1
     shift
@@ -64,7 +75,12 @@ run|batch|check-conditional)
     post "QUEUE $name exclusive GB10, value measurements, lease 20m; contact via board"
     info=$(spark-window open "$name" --gb10 exclusive --quiet none --lease 20 --wait)
     wid=$(echo "$info" | tail -1)
-    cleanup() { spark-window close "$wid"; post "RELEASE $name window $wid"; }
+    echo "claim $wid $(date -u +%s)"
+    cleanup() {
+        spark-window close "$wid"
+        echo "release $wid $(date -u +%s)"
+        post "RELEASE $name window $wid"
+    }
     trap cleanup EXIT
     if [ "$mode" = check-conditional ]; then
         raw=$(mktemp "$out/conditional.XXXXXX")
@@ -88,5 +104,5 @@ run|batch|check-conditional)
         done
     ' sh "$out" "$burn" "$count" "$inner" "$@"
     ;;
-*) echo 'usage: build | check-conditional | run T chain burn observations inner | batch burn observations inner T chain [T chain ...]' >&2; exit 64 ;;
+*) echo 'usage: build | build-reducer | check-conditional | run T chain burn observations inner | batch burn observations inner T chain [T chain ...]' >&2; exit 64 ;;
 esac
