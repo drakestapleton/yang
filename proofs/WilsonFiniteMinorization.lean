@@ -169,6 +169,78 @@ theorem volume_loss_of_minorization (spacing : ℝ) :
   simpa only [Function.comp_apply,Real.log_one,neg_zero,zero_div] using
     (((Real.continuousAt_log one_ne_zero).tendsto.comp e).neg.div_const spacing)
 
+/-- An explicit strictly positive physical lower edge for every nonzero positive
+excited multiplier at finite volume. -/
+theorem finite_volume_physical_edge (β spacing : ℝ) (hβ : 0 < β) (ha : 0 < spacing)
+    (Ω : WilsonVacuum L β) (v : SliceHilbert L) (hv : v ∈ excitedSpace Ω)
+    (hne : v ≠ 0) (r : ℝ) (hr : 0 < r) (eig : normalizedHilbert L β v = r • v) :
+    let upper := 1 - Real.exp (-β * (12 * Fintype.card (Space L)))
+    0 < -Real.log upper / spacing ∧ -Real.log upper / spacing ≤ -Real.log r / spacing := by
+  dsimp only
+  have h := finite_volume_excited_multiplier β hβ Ω v hv hne r hr eig
+  have hpos := hr.trans_le h
+  have hlt : 1 - Real.exp (-β * (12 * Fintype.card (Space L))) < 1 := by
+    linarith [Real.exp_pos (-β * (12 * Fintype.card (Space L)))]
+  exact ⟨div_pos (neg_pos.mpr (Real.log_neg hpos hlt)) ha,
+    div_le_div_of_nonneg_right (neg_le_neg (Real.log_le_log hr h)) ha.le⟩
+
+/-- A minorization weight that vanishes faster than a fine time step gives a
+vanishing mass certificate, including when the spacing also goes to zero. -/
+theorem physical_minorization_loss {α : Type*} {l : Filter α} {w a : α → ℝ}
+    (ha : ∀ᶠ n in l, 0 < a n) (hw : ∀ᶠ n in l, 0 ≤ w n ∧ w n ≤ 1/2)
+    (loss : Filter.Tendsto (fun n => w n / a n) l (𝓝 0)) :
+    Filter.Tendsto (fun n => -Real.log (1 - w n) / a n) l (𝓝 0) := by
+  have bounded : ∀ᶠ n in l, 0 ≤ -Real.log (1 - w n) / a n ∧
+      -Real.log (1 - w n) / a n ≤ 2 * (w n / a n) := by
+    filter_upwards [ha,hw] with n hn h
+    have ht : 0 < 1-w n := by linarith [h.2]
+    have logupper := Real.log_le_sub_one_of_pos (inv_pos.mpr ht)
+    rw [Real.log_inv] at logupper
+    have haux : (1-w n)⁻¹ - 1 ≤ 2 * w n := by
+      rw [inv_eq_one_div,sub_le_iff_le_add,div_le_iff₀ ht]
+      nlinarith [mul_nonneg h.1 (show 0 ≤ 1 - 2*w n by linarith [h.2])]
+    exact ⟨div_nonneg (neg_nonneg.mpr (Real.log_nonpos ht.le (by linarith [h.1]))) hn.le,
+      by rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (logupper.trans haux) hn.le⟩
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds _ (bounded.mono fun _ h => h.1)
+    (bounded.mono fun _ h => h.2)
+  simpa using loss.const_mul 2
+
+/-- Refine a box of fixed physical side R. For V=x³ and a=R/x the certified
+physical edge tends to zero, even with any running coupling bounded below
+away from zero. Composing with integer side lengths gives the lattice sequence. -/
+theorem fixed_box_refinement_loss (R β₀ : ℝ) (hR : 0 < R) (hβ₀ : 0 < β₀)
+    (β : ℝ → ℝ) (running : ∀ᶠ x in Filter.atTop, β₀ ≤ β x) :
+    Filter.Tendsto (fun x : ℝ => -Real.log (1 - Real.exp (-(12 * β x * x^3))) / (R/x))
+      Filter.atTop (𝓝 0) := by
+  let c := 12 * β₀
+  have hc : 0 < c := by dsimp [c]; positivity
+  have upper : ∀ᶠ x : ℝ in Filter.atTop, Real.exp (-(12 * β x * x^3)) ≤ Real.exp (-c*x) := by
+    filter_upwards [running,Filter.eventually_ge_atTop (1 : ℝ)] with x hβ hx
+    apply Real.exp_le_exp.mpr
+    have hx₀ : 0 ≤ x := by linarith
+    have cube : x ≤ x^3 := by
+      nlinarith [mul_nonneg (show 0 ≤ x-1 by linarith) (show 0 ≤ x*(x+1) by positivity)]
+    dsimp [c]
+    nlinarith [mul_le_mul_of_nonneg_right hβ (pow_nonneg hx₀ 3),
+      mul_le_mul_of_nonneg_left cube hβ₀.le]
+  have small : Filter.Tendsto (fun x : ℝ => Real.exp (-c*x)) Filter.atTop (𝓝 0) := by
+    simpa using tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 0 c hc
+  apply physical_minorization_loss
+  · filter_upwards [Filter.eventually_gt_atTop (0:ℝ)] with x hx using div_pos hR hx
+  · filter_upwards [upper,small.eventually_lt_const (by norm_num : (0:ℝ) < 1/2)] with x h₁ h₂
+    exact ⟨(Real.exp_pos _).le,h₁.trans h₂.le⟩
+  · have fast : Filter.Tendsto (fun x : ℝ => x * Real.exp (-c*x) / R) Filter.atTop (𝓝 0) := by
+      simpa using (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 1 c hc).div_const R
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds fast
+    · filter_upwards [Filter.eventually_gt_atTop (0:ℝ)] with x hx
+      exact div_nonneg (Real.exp_pos _).le (div_pos hR hx).le
+    · filter_upwards [upper,Filter.eventually_gt_atTop (0:ℝ)] with x hu hx
+      rw [div_div_eq_mul_div]
+      exact div_le_div_of_nonneg_right (by simpa only [mul_comm] using mul_le_mul_of_nonneg_left hu hx.le) hR.le
+
+#print axioms fixed_box_refinement_loss
+#print axioms finite_volume_physical_edge
+#print axioms physical_minorization_loss
 #print axioms volume_loss_of_minorization
 #print axioms wilson_kernel_minorization
 #print axioms finite_volume_excited_multiplier

@@ -8,6 +8,8 @@ Zero C, zero Python, zero Rust, zero `libcuda.so.1` on the execution path: every
 
 At β = 2.3, native GB10 measurements on periodic $8^3$ spatial boxes resolve the connected spatial 01 plaquette through two time steps with both estimators at temporal extents 8 and 16. The effective energy falls over the first two separations. Lean proves the finite Wilson trace and constructs the positive energy measure of this same centered observable in the long-time limit at fixed volume. [Data and uncertainties](evidence/plaquette_spectrum/README.md) · [Transfer-matrix identity](evidence/plaquette_spectrum/transfer.md)
 
+Located spatial Wilson loops distinguish all gauge orbits on a finite SU(2) lattice. Their centered products span the states orthogonal to the vacuum. In the strong-coupling window, these products obey a common physical decay rate across volumes and straight blocking factors. The rate at the measured coupling remains open. [Proof and range of validity](evidence/plaquette_spectrum/clock64/transfer.md) · [Registered 64-chain experiment](evidence/plaquette_spectrum/clock64/design.md)
+
 ## Engines, Audits & Formal Bridges
 
 1. **Check #1 (`src/ufbi_check1_gb10.om` + `src/ufbi_check1_kernels.om`)**: 4D massive free scalar UV-divergence test ($L \in \{8, 16, 32, 64\}$, fixed physical $m_{\text{phys}}\ell$), cross-checked against an exact 4D DST-I spectral oracle on $L=8$. Confirms unrestricted all-site Schur-complement TV diverges as $O(L)$ (`TV_raw = 1.0`), whereas smeared `CentralObs` contracts. Evidence: `evidence/check1_gb10_run.tsv`.

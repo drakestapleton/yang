@@ -171,11 +171,33 @@ private theorem blockProfile_off (b : ℕ+) {l : ℕ+} (v : Edge l → ℝ) (j :
   push Not at hj
   simp [blockProfile, hj]
 
-private theorem blockProfile_sum (b : ℕ+) {l : ℕ+} (v : Edge l → ℝ) :
+theorem blockProfile_sum (b : ℕ+) {l : ℕ+} (v : Edge l → ℝ) :
     ∑ j, blockProfile b v j = b.val * ∑ e, v e := by
   unfold blockProfile
   rw [Finset.sum_comm]
   simp [Fintype.sum_prod_type, nsmul_eq_mul, Finset.mul_sum]
+
+/-- A coarse profile supported on spatial links at one time stays on that
+time slice under exact straight blocking. -/
+theorem blockProfile_slice (b : ℕ+) {l : ℕ+} {v : Edge l → ℝ} (t : Axis) (s : ZMod l.val)
+    (hs : ∀ e, v e ≠ 0 → e.1 t = s ∧ t ≠ e.2) (j : Edge (b*l))
+    (hj : blockProfile b v j ≠ 0) : j.1 t = blockCoordinate b l s := by
+  by_cases h : ∃ a : Edge l × Fin b.val, blockEdge b a.1 a.2 = j
+  · obtain ⟨a,rfl⟩ := h
+    rw [blockProfile_on] at hj
+    obtain ⟨ht,hd⟩ := hs a.1 hj
+    apply ZMod.val_injective
+    exact (blockEdge_coordinate b a.1 a.2 t).trans (by rw [if_neg hd, Nat.add_zero, ht, blockCoordinate_val])
+  · exact (hj (blockProfile_off b v j h)).elim
+
+theorem blockProfile_bounds (b : ℕ+) {l : ℕ+} {v : Edge l → ℝ} {B : ℝ} (hB : 0 ≤ B)
+    (hv : ∀ e, 0 ≤ v e ∧ v e ≤ B) (j : Edge (b*l)) :
+    0 ≤ blockProfile b v j ∧ blockProfile b v j ≤ B := by
+  by_cases h : ∃ a : Edge l × Fin b.val, blockEdge b a.1 a.2 = j
+  · obtain ⟨a,rfl⟩ := h
+    simpa only [blockProfile_on] using hv a.1
+  · rw [blockProfile_off b v j h]
+    exact ⟨le_rfl,hB⟩
 
 theorem LinkVariation.blockLinks {l : ℕ+} (b : ℕ+) {v : Edge l → ℝ} {F : Config l → ℝ}
     (hv : ∀ e, 0 ≤ v e) (hF : LinkVariation v F) : LinkVariation (blockProfile b v) (F ∘ blockLinks b) := by
@@ -204,14 +226,10 @@ private theorem plaquetteWeight_direction {l : ℕ+} (p : Face l) (e : Edge l)
 theorem blockedPlaquette_slice (b : ℕ+) {l : ℕ+} (t : Axis) (p : Face l)
     (hi : t ≠ p.2.val.1) (hj : t ≠ p.2.val.2) (j : Edge (b*l))
     (h : blockProfile b (plaquetteWeight p) j ≠ 0) : j.1 t = blockCoordinate b l (p.1 t) := by
-  by_cases hmem : ∃ a : Edge l × Fin b.val, blockEdge b a.1 a.2 = j
-  · obtain ⟨a,rfl⟩ := hmem
-    rw [blockProfile_on] at h
-    have hdir : t ≠ a.1.2 := fun H => (plaquetteWeight_direction p a.1 h).elim
-      (fun h1 => hi (H.trans h1)) (fun h2 => hj (H.trans h2))
-    apply ZMod.val_injective
-    exact (blockEdge_coordinate b a.1 a.2 t).trans (by rw [if_neg hdir, Nat.add_zero, plaquetteWeight_slice t hi hj h, blockCoordinate_val])
-  · exact (h (blockProfile_off b _ j hmem)).elim
+  apply blockProfile_slice b t (p.1 t) _ j h
+  intro e he
+  exact ⟨plaquetteWeight_slice t hi hj he, fun H => (plaquetteWeight_direction p e he).elim
+    (fun h₁ => hi (H.trans h₁)) (fun h₂ => hj (H.trans h₂))⟩
 
 /-- Connected two-point function evaluated under the exact blocked law. -/
 def blockedCovariance (b : ℕ+) {l : ℕ+} (β : ℝ) (F G : Config l → ℝ) :=
@@ -227,12 +245,7 @@ theorem blockedCovariance_eq (b : ℕ+) {l : ℕ+} (β : ℝ) {F G : Config l �
 
 theorem blockedPlaquetteProfile_bounds (b : ℕ+) {l : ℕ+} (hl : 1 < l.val) (f : Face l) (j : Edge (b*l)) :
     0 ≤ blockProfile b (plaquetteWeight f) j ∧ blockProfile b (plaquetteWeight f) j ≤ 1 := by
-  by_cases H : ∃ a : Edge l × Fin b.val, blockEdge b a.1 a.2 = j
-  · obtain ⟨a,rfl⟩ := H
-    rw [blockProfile_on]
-    exact plaquetteWeight_bounds hl f a.1
-  · rw [blockProfile_off b _ _ H]
-    norm_num
+  exact blockProfile_bounds b zero_le_one (plaquetteWeight_bounds hl f) j
 
 theorem blockedPlaquetteProfile_sum (b : ℕ+) {l : ℕ+} (p : Face l) :
     ∑ e, blockProfile b (plaquetteWeight p) e = b.val * 4 := by

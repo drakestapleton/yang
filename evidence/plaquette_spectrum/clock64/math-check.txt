@@ -16,3 +16,15 @@ Out: {0, 70656/5, 2.0651918450000003*^-8}
 
 The first output is a limit of the bound at fixed spacing. The last is an
 inverse-square-root planning estimate. The new cohort determines the measured error.
+
+Joint fixed-box refinement at fixed coupling and exact time blocking:
+{Assuming[c>0 && R>0,FullSimplify[Limit[-n Log[1-Exp[-c n^3]]/R,n->Infinity]]],
+ FullSimplify[-Log[r^b]/(b a)==-Log[r]/a,0<r && a>0 && Element[b,Integers] && b>0]}
+Out: {0, True}
+The Lean refinement theorem also permits any running coupling eventually
+bounded below by a positive constant.
+
+Strong-coupling threshold, row coefficient at the measured coupling, and physical rate:
+{N[Sqrt[3]/18,12],N[18 (23/10)/Sqrt[3],12],
+ FullSimplify[-Log[x^b]/(b a),0<x<1 && a>0 && Element[b,PositiveIntegers]]}
+Out (rounded to 12 significant digits): {0.0962250448649, 23.9023011445, -Log[x]/a}
