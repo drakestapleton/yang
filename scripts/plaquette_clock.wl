@@ -23,12 +23,20 @@ digests = AssociationThread[manifest[[All,1]],manifest[[All,3]]];
 (* Binary conversion preserves signed binary64 sums and the exact recorded slice bits. *)
 decode[words_] := ImportByteArray[ExportByteArray[Flatten[words], "UnsignedInteger64",
   ByteOrdering -> -1], "Real64", ByteOrdering -> -1];
+(* Each shifted boundary is a rotation of the same time circle. *)
+selectedOrigins[d_] := Module[{ends = Mod[Range[0, extent-1]+d, extent], interiors, mixed},
+  interiors = Select[Range[0,extent-1], Function[t, With[{v = ends[[t+1]]},
+    Mod[t,4] != 0 && Mod[v,4] != 0 && (d == 0 || Quotient[t,4] != Quotient[v,4])]]];
+  mixed = Select[Range[0,extent-1], Xor[Mod[#,4] == 0, Mod[ends[[#+1]],4] == 0] &];
+  Length[If[interiors == {},mixed,interiors]]
+];
+expectedSelected = observations (selectedOrigins /@ lags);
 readSummary[i_] := Module[{s, a, v},
   s = OpenRead[file[summaries, i, ".summary"]];
   a = ReadList[s, ConstantArray[Number, 9]]; Close[s];
   require[Dimensions[a] == {9, 9} && a[[All, 1]] == ConstantArray[i, 9] &&
     a[[All, 2]] == lags && a[[All, 3]] == ConstantArray[observations extent, 9] &&
-    Min[a[[All, 4]]] > 0 && Max[a[[All, 4]]] <= observations extent, {"summary", i}];
+    a[[All, 4]] == expectedSelected, {"summary", i}];
   v = Transpose[Partition[decode[a[[All, 5 ;; 9]]], 5]];
   (* Five rows of means, ordinary and selected products then the three endpoints. *)
   MapThread[Divide, {v, a[[All, #]] & /@ {3, 4, 3, 4, 4}}]
@@ -172,7 +180,15 @@ If[mode == "replay",
     {"archived fit",fit}];
   require[windowFit[3,5,fixed[[2]],ConstantArray[fixed[[2]],Length[ids]]] === $Failed,
     "singular covariance negative control"];
-  Print["PASS archived correlated periodic fit and singular-covariance control"]
+  model = N[10^-5 ((3/5)^lags+(3/5)^(extent-lags))];
+  variations = 10^-10 Join[IdentityMatrix[Length[lags]],-IdentityMatrix[Length[lags]]];
+  controls = windowFit[#,6,model,(model+# & /@ variations)] & /@ {3,4};
+  require[AllTrue[controls,AssociationQ] &&
+    Max[Abs[(#["E"] & /@ controls)+Log[0.6]]] < 10^-6 &&
+    Min[#["p"] & /@ controls] > 0.99, "two supported fit windows"];
+  controlSE = jackSE[controls[[2]]["delete"]-controls[[1]]["delete"]];
+  require[0 < 2 controlSE < 0.20, "paired fit-energy stability positive control"];
+  Print["PASS archived fit, both periodic fit windows, paired energy stability and singular-covariance control"]
 ];
 rows = Transpose[Join[{lags}, Riffle[fixed,fixedSE], {diff,diffSE}, Riffle[replica,repSE],
   {repDiff,repDiffSE}, Riffle[offsetDiff,offsetSE]]];
@@ -208,13 +224,18 @@ require[Length[Union[leaseRows[[All,1]]]] == Length[leaseRows] &&
   And @@ (Last[#] == Count[manifest[[All,2]],First[#]] & /@ leaseRows) &&
   And @@ (# > 0 & /@ leaseRows[[All,5]]), "invalid FIFO lease receipts"];
 held = AbsoluteTime /@ leaseRows[[All,3]]; closed = AbsoluteTime /@ leaseRows[[All,4]];
+queued = AbsoluteTime["1970-01-01T00:00:00Z"] + leaseRows[[All,2]];
 occupied = Total[leaseRows[[All,5]]]; elapsed = Max[closed]-Min[held];
-require[occupied <= elapsed+Length[leaseRows] && And @@ Thread[closed >= held], "overlapping or inconsistent lease times"];
+ordered = SortBy[Transpose[{held,closed}],First];
+require[And @@ Thread[held >= queued] && And @@ Thread[closed >= held] &&
+  And @@ Thread[Rest[ordered[[All,1]]] >= Most[ordered[[All,2]]]] &&
+  Max[Abs[closed-held-leaseRows[[All,5]]]] <= 2, "overlapping or inconsistent lease times"];
 lastContiguous[row_] := Length[TakeWhile[Rest[row],TrueQ]];
 fmt[x_] := ToString[NumberForm[N[x],{8,2}],OutputForm];
 timing = "Across "<>ToString[Length[leaseRows]]<>" leases, " <> ToString[occupied]<>
   " occupied GPU seconds and "<>ToString[Round[elapsed]]<>" elapsed seconds from first hold to final close. " <>
-  fmt[3600 Length[ids]/occupied]<>" chains per occupied GPU hour.";
+  fmt[3600 Length[ids]/occupied]<>" chains per occupied GPU hour. "<>
+  ToString[Round[Max[closed]-Min[queued]]]<>" elapsed seconds including the first queue.";
 report = StringRiffle[{decision, timing, "Two-level C(6) and chain standard error " <>
   ToString[{fixed[[2,7]],fixedSE[[2,7]]},InputForm],
   "Last contiguous positive lag (ordinary, two-level) " <> ToString[lastContiguous /@ resolved,InputForm],

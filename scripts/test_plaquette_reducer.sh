@@ -22,10 +22,12 @@ for edit in '1s/1024/256/' '2s/^16/8/' '3s/^16\t40\t0\t1/16\t40\t0\t2/' '$d' '$a
 done
 awk -v OFS='\t' 'NR==2 {$6="4598175219545276416"} {print}' "$tmp/valid" > "$tmp/input"
 reject 67 40
+awk -v OFS='\t' 'NR==2 {$7="4607182418800017408"} {print}' "$tmp/valid" > "$tmp/input"
+reject 67 40
 awk -v OFS='\t' 'NR==2 {$7="0"} {print}' "$tmp/valid" > "$tmp/input"
 reject 66 40
 awk -v OFS='\t' 'NR==2 {$5="9221120237041090560"} {print}' "$tmp/valid" > "$tmp/input"
 reject 66 40
 awk -v OFS='\t' 'NR==2 {$5="18446744073709551616"} {print}' "$tmp/valid" > "$tmp/input"
 reject 65 40
-echo 'PASS valid chain and 10 malformed-chain controls'
+echo 'PASS valid chain and 11 malformed-chain controls'

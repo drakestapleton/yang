@@ -118,6 +118,9 @@ if eq rem t 4 rem obs 4
 if gt uAbs64 sub p m 0.00000000000002f64
 exit 67
 end
+if gt uAbs64 sub q mul p p 0.00000000000002f64
+exit 67
+end
 end
 a = 0.6022f64
 put outerSlice t sub p a
