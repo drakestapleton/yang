@@ -180,16 +180,23 @@ def markedHilbertTrace (β : ℝ) (a c : V (Slice L)) (d r : ℕ)
   let H := hilbertTransfer L β
   ∑' i, ⟪b i,H (hilbertMultiplier a ((H^d) (hilbertMultiplier c ((H^(r+1)) (b i)))))⟫_ℝ
 
-theorem wilson_plaquette_hilbert_trace (β : ℝ) (d r : ℕ) (b : HilbertBasis ι ℝ (SliceHilbert L)) :
+theorem wilson_slice_hilbert_trace (a : V (Slice L)) (β : ℝ) (d r : ℕ) (b : HilbertBasis ι ℝ (SliceHilbert L)) :
     let tr := fun a c => markedHilbertTrace β a c d r b
-    let a := observable L
-    connected (N := extent d (r+1)) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d =
+    connectedSlice (N := extent d (r+1)) a (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d =
       tr a a / tr 1 1 - (tr a 1 / tr 1 1)^2 := by
   have h (a c : V (Slice L)) : markedHilbertTrace β a c d r b = markedRing β a c d (r+1) :=
     (marked_hilbert_trace β a c d r b).tsum_eq
   dsimp only
-  simp only [h, connected_eq_ring,ringConnected]
+  simp only [h, connectedSlice_eq_ring,ringConnectedSlice]
 
+theorem wilson_plaquette_hilbert_trace (β : ℝ) (d r : ℕ) (b : HilbertBasis ι ℝ (SliceHilbert L)) :
+    let tr := fun a c => markedHilbertTrace β a c d r b
+    let a := observable L
+    connected (N := extent d (r+1)) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d =
+      tr a a / tr 1 1 - (tr a 1 / tr 1 1)^2 :=
+  wilson_slice_hilbert_trace (observable L) β d r b
+
+#print axioms wilson_slice_hilbert_trace
 #print axioms wilson_plaquette_hilbert_trace
 #print axioms marked_hilbert_trace
 #print axioms wilson_cut_basis

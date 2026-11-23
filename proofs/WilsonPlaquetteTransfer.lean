@@ -88,10 +88,13 @@ def cycleTrace (K : Slice L → Slice L → ℝ) (haar : Measure G)
   ∫ U, f U * ∏ t, K (U t) (U (t+1))
     ∂Measure.pi (fun _ => Measure.pi (fun _ => haar))
 
-def connected (moment : ((Time N → Slice L) → ℝ) → ℝ) (d : ℕ) : ℝ :=
+def connectedSlice (a : Slice L → ℝ) (moment : ((Time N → Slice L) → ℝ) → ℝ) (d : ℕ) : ℝ :=
   let Z := moment 1
-  moment (fun U => plaquette01 (U 0) * plaquette01 (U (Fin.ofNat N.val d))) / Z -
-    (moment (fun U => plaquette01 (U 0)) / Z)^2
+  moment (fun U => a (U 0) * a (U (Fin.ofNat N.val d))) / Z -
+    (moment (fun U => a (U 0)) / Z)^2
+
+def connected (moment : ((Time N → Slice L) → ℝ) → ℝ) (d : ℕ) : ℝ :=
+  connectedSlice plaquette01 moment d
 
 theorem wilsonMoment_eq_cycle (β : ℝ) (haar : Measure G) [IsProbabilityMeasure haar] :
     wilsonMoment (N := N) (L := L) β haar = cycleTrace (kernel β haar) haar := by
@@ -235,15 +238,14 @@ theorem markedRing_trace (β scale : ℝ) (hs : scale ≠ 0) (a b : V (Slice L))
   change a x * (_ * (((T^d) (b * (T^r) k)) x)) = _ * (a x * (((T^d) (b * (T^r) k)) x))
   ring
 
-def ringConnected (β : ℝ) (L : ℕ+) (d r : ℕ) :=
+def ringConnectedSlice (β : ℝ) (a : V (Slice L)) (d r : ℕ) :=
   let m := markedRing (L := L) β
-  let a := observable L
   m a a d r / m 1 1 d r - (m a 1 d r / m 1 1 d r)^2
 
-theorem ringConnected_thermal (β scale : ℝ) (hs : scale ≠ 0) (d r : ℕ) :
-    ringConnected β L d r = thermal (sliceLaw L) (wilsonOperator L β scale)
-      (closingKernel L β scale) (observable L) d r := by
-  unfold ringConnected thermal
+theorem ringConnectedSlice_thermal (a : V (Slice L)) (β scale : ℝ) (hs : scale ≠ 0) (d r : ℕ) :
+    ringConnectedSlice β a d r = thermal (sliceLaw L) (wilsonOperator L β scale)
+      (closingKernel L β scale) a d r := by
+  unfold ringConnectedSlice thermal
   simp only [markedRing_trace β scale hs]
   have h1 : ContinuousLinearMap.mul ℝ (V (Slice L)) 1 = ContinuousLinearMap.id ℝ _ := by
     apply ContinuousLinearMap.ext
@@ -252,6 +254,13 @@ theorem ringConnected_thermal (β scale : ℝ) (hs : scale ≠ 0) (d r : ℕ) :
   simp [h1, mul_div_mul_left _ _ (mul_ne_zero (mul_ne_zero hs (pow_ne_zero _ hs)) (pow_ne_zero _ hs))]
 
 
+
+def ringConnected (β : ℝ) (L : ℕ+) := ringConnectedSlice β (observable L)
+
+theorem ringConnected_thermal (β scale : ℝ) (hs : scale ≠ 0) (d r : ℕ) :
+    ringConnected β L d r = thermal (sliceLaw L) (wilsonOperator L β scale)
+      (closingKernel L β scale) (observable L) d r :=
+  ringConnectedSlice_thermal (observable L) β scale hs d r
 
 theorem normalizedTrace_scalar (u : G) : normalizedTrace u = (u.val.val 0 0).re := by
   obtain ⟨h, _⟩ := (show u.val.val ∈ FundamentalSU2.quaternionAlgebra from u.property)
@@ -320,11 +329,18 @@ theorem face_gauge (h : Vertical L) (U : Slice L) (x : Space L) (i j : Fin 3) :
   rw [he, trace_swap _ ((h x)⁻¹)]
   simp
 
-theorem observable_preserves_physical {f : V (Slice L)} (hf : f ∈ physicalSlices L) :
-    observable L * f ∈ physicalSlices L := by
+theorem observable_physical : observable L ∈ physicalSlices L := by
   intro h U
-  change plaquette01 (changeGauge h U) * f (changeGauge h U) = plaquette01 U * f U
-  simp only [plaquette01, face_gauge, hf h U]
+  change plaquette01 (changeGauge h U) = plaquette01 U
+  simp only [plaquette01, face_gauge]
+
+theorem mul_physical {a f : V (Slice L)} (ha : a ∈ physicalSlices L) (hf : f ∈ physicalSlices L) :
+    a * f ∈ physicalSlices L := by
+  intro h U
+  simp only [ContinuousMap.mul_apply, ha h U, hf h U]
+
+theorem observable_preserves_physical {f : V (Slice L)} (hf : f ∈ physicalSlices L) :
+    observable L * f ∈ physicalSlices L := mul_physical observable_physical hf
 
 private theorem temporal_gauge_left (g h : Vertical L) (U W : Slice L) :
     temporal (changeGauge g U) W (g*h) = temporal U W h := by
@@ -469,12 +485,11 @@ theorem cycle_eq_ring (β : ℝ) (a b : V (Slice L)) (d r : ℕ) :
   simp only [steps_eq, hk] at h
   exact h
 
-theorem connected_eq_ring (β : ℝ) (d r : ℕ) :
-    connected (N := extent d r) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d =
-      ringConnected β L d r := by
-  rw [finite_periodic_trace]
+theorem connectedSlice_eq_ring (a : V (Slice L)) (β : ℝ) (d r : ℕ) :
+    connectedSlice (N := extent d r) a (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d =
+      ringConnectedSlice β a d r := by
+  rw [wilsonMoment_eq_cycle]
   let tr := cycleTrace (N := extent d r) (L := L) (kernel β PeriodicWilson.su2Haar) PeriodicWilson.su2Haar
-  let a := observable L
   have hd : Fin.ofNat (extent d r).val d = KernelCycle.mark r d := by
     apply Fin.ext
     exact Nat.mod_eq_of_lt (show d < r+d+1 by omega)
@@ -488,6 +503,11 @@ theorem connected_eq_ring (β : ℝ) (d r : ℕ) :
   rw [hd, z, one]
   exact congrArg (fun v => v / markedRing β (1 : V (Slice L)) 1 d r -
     (markedRing β a 1 d r / markedRing β (1 : V (Slice L)) 1 d r)^2) two
+
+theorem connected_eq_ring (β : ℝ) (d r : ℕ) :
+    connected (N := extent d r) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d =
+      ringConnected β L d r :=
+  connectedSlice_eq_ring (observable L) β d r
 
 /-- Finite rectangular Wilson expectation at N = d + r + 1, in operator form. -/
 theorem wilson_plaquette_periodic_trace (β : ℝ) (d r : ℕ) :

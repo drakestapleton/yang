@@ -1,0 +1,18 @@
+Wolfram Language evaluator, 2026-11-23 UTC.
+
+Quaternion scalar-vector multiplication with x[1] and y[1] the scalar parts:
+Module[{mult,a=Array[x,4],b=Array[y,4],e=IdentityMatrix[4]},
+ mult[u_,v_]:=Join[{First[u] First[v]-Rest[u].Rest[v]},
+   First[u] Rest[v]+First[v] Rest[u]+Cross[Rest[u],Rest[v]]];
+ Simplify[Tr[(mult[mult[a,#],Join[{First[b]},-Rest[b]]]&)/@e]]]
+Out: 4*x[1]*y[1]
+
+Whole-slice minorization limit, action exponent at the study geometry,
+and the planning standard error from confirmation/analysis.tsv at lag six:
+{FullSimplify[Limit[-Log[1-Exp[-12 beta volume]]/spacing,volume->Infinity,
+ Assumptions->{beta>0,spacing>0}],{beta>0,spacing>0}],
+ 12 (23/10) 8^3,4.13038369*10^-8 Sqrt[16/64]}
+Out: {0, 70656/5, 2.0651918450000003*^-8}
+
+The first output is a limit of the bound at fixed spacing. The last is an
+inverse-square-root planning estimate. The new cohort determines the measured error.

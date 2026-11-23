@@ -287,13 +287,12 @@ private theorem vacuumPow (β : ℝ) (hβ : 0 < β) (Ω : WilsonVacuum L β) (d 
   | succ d ih => rw [pow_succ',mul_apply_eq_comp,ih,normalized_ground β hβ Ω]
 
 set_option maxHeartbeats 1200000 in
-private theorem finite_trace_limit (β : ℝ) (hβ : 0 < β) (Ω : WilsonVacuum L β) (d : ℕ) :
-    let a := observable L
+private theorem finite_trace_limit (β : ℝ) (hβ : 0 < β) (Ω : WilsonVacuum L β) (a : V (Slice L)) (d : ℕ) :
     let v := embedSlice L (a * Ω.ψ)
     let m := ⟪embedSlice L Ω.ψ,v⟫_ℝ
-    Tendsto (fun r => connected (N := extent d r) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d) atTop
+    Tendsto (fun r => connectedSlice (N := extent d r) a (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d) atTop
       (𝓝 (⟪v, ((normalizedHilbert L β)^d) v⟫_ℝ - m^2)) := by
-  intro a v m
+  intro v m
   let t := ‖hilbertTransfer L β‖
   let A := wilsonOperator L β t
   let M := ContinuousLinearMap.mul ℝ (V (Slice L)) a
@@ -311,7 +310,7 @@ private theorem finite_trace_limit (β : ℝ) (hβ : 0 < β) (Ω : WilsonVacuum 
     change Ω.ψ x * (a x * (((A^d) (a * Ω.ψ)) x)) = (a x * Ω.ψ x) * _
     ring
   simp only [ContinuousLinearMap.comp_apply, show (A^d) Ω.ψ = Ω.ψ from vacuumPow β hβ Ω d, div_one, he] at h
-  simp_rw [connected_eq_ring, ringConnected_thermal β t (wilson_top_eigenvalue β hβ).1.ne']
+  simp_rw [connectedSlice_eq_ring, ringConnectedSlice_thermal a β t (wilson_top_eigenvalue β hβ).1.ne']
   change Tendsto (thermal _ _ _ _ d) _ (𝓝 (⟪embedSlice L (a*Ω.ψ), (normalizedHilbert L β ^ d) (embedSlice L (a*Ω.ψ))⟫_ℝ -
     ⟪embedSlice L Ω.ψ, embedSlice L (a*Ω.ψ)⟫_ℝ^2))
   rw [normalized_embed, embed_inner, embed_inner]
@@ -383,31 +382,32 @@ theorem lattice_energy_moments (β : ℝ) (hβ : 0 < β) (Ω : WilsonVacuum L β
     exact hr (by simp [show modeWeight β v r = 0 from hz])
 
 /-- The measured observable, centered with its vacuum expectation at infinite extent. -/
-def plaquetteVector (Ω : WilsonVacuum L β) : SliceHilbert L :=
+def centeredSliceVector (a : V (Slice L)) (Ω : WilsonVacuum L β) : SliceHilbert L :=
   let p := embedSlice L Ω.ψ
-  let v := embedSlice L (observable L * Ω.ψ)
+  let v := embedSlice L (a * Ω.ψ)
   v - ⟪p,v⟫_ℝ • p
 
 set_option maxHeartbeats 1200000 in
-theorem wilson_plaquette_spectral_measure (β : ℝ) (hβ : 0 < β) (d : ℕ) :
+theorem wilson_slice_spectral_measure (a : V (Slice L)) (ha : a ∈ physicalSlices L)
+    (β : ℝ) (hβ : 0 < β) (d : ℕ) :
     let Ω := ground L β hβ
-    let ν := latticeEnergyMeasure β (plaquetteVector Ω)
+    let ν := latticeEnergyMeasure β (centeredSliceVector a Ω)
     IsFiniteMeasure ν ∧ ν (Set.Iic 0) = 0 ∧
-      Tendsto (fun r => connected (N := extent d r) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d)
+      Tendsto (fun r => connectedSlice (N := extent d r) a (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d)
         atTop (𝓝 (∫ E, Real.exp (-(d:ℝ)*E) ∂ν)) := by
   intro Ω ν
   let J := embedSlice L
   let p := J Ω.ψ
-  let f := observable L * Ω.ψ
+  let f := a * Ω.ψ
   let v := J f
   let m := ⟪p,v⟫_ℝ
-  let z := plaquetteVector Ω
+  let z := centeredSliceVector a Ω
   have hz : z = v - m • p := rfl
   have hp : ⟪p,p⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq,show ‖p‖ = 1 from Ω.normalized, one_pow]
   have orth : ⟪p,z⟫_ℝ = 0 := by rw [hz,inner_sub_right,real_inner_smul_right,hp,mul_one,sub_self]
   have phy : z ∈ physicalHilbert L := by
     apply ((physicalSlices L).map J.toLinearMap).le_topologicalClosure
-    refine ⟨f - m • Ω.ψ, (physicalSlices L).sub_mem (observable_preserves_physical Ω.physical)
+    refine ⟨f - m • Ω.ψ, (physicalSlices L).sub_mem (mul_physical ha Ω.physical)
       ((physicalSlices L).smul_mem m Ω.physical), ?_⟩
     change J (f - m • Ω.ψ) = v - m • p
     rw [map_sub,map_smul]
@@ -438,10 +438,21 @@ theorem wilson_plaquette_spectral_measure (β : ℝ) (hβ : 0 < β) (d : ℕ) :
     rw [hz,map_sub,map_smul,hpow]
     simp only [inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,hp,hL,hR]
     ring
-  have lim := finite_trace_limit β hβ Ω d
+  have lim := finite_trace_limit β hβ Ω a d
   change Tendsto _ _ (𝓝 (∫ E, Real.exp (-(d:ℝ)*E) ∂latticeEnergyMeasure β z))
   rw [moment, eq]
   exact lim
+
+abbrev plaquetteVector (Ω : WilsonVacuum L β) := centeredSliceVector (observable L) Ω
+
+set_option maxHeartbeats 1200000 in
+theorem wilson_plaquette_spectral_measure (β : ℝ) (hβ : 0 < β) (d : ℕ) :
+    let Ω := ground L β hβ
+    let ν := latticeEnergyMeasure β (plaquetteVector Ω)
+    IsFiniteMeasure ν ∧ ν (Set.Iic 0) = 0 ∧
+      Tendsto (fun r => connected (N := extent d r) (wilsonMoment (L := L) β PeriodicWilson.su2Haar) d)
+        atTop (𝓝 (∫ E, Real.exp (-(d:ℝ)*E) ∂ν)) :=
+  wilson_slice_spectral_measure (observable L) observable_physical β hβ d
 
 /-- For dimensionless transfer energies E, a common physical rate m requires
 the moving threshold a*m, where a is the physical time lattice spacing. -/
@@ -498,6 +509,7 @@ theorem invisible_lighter_state (q r : ℝ) :
 #print axioms refinement_rate_bound
 #print axioms vacuum_one_loop_ratio
 #print axioms invisible_lighter_state
+#print axioms wilson_slice_spectral_measure
 #print axioms wilson_plaquette_spectral_measure
 #print axioms lattice_energy_moments
 #print axioms wilson_cut_limit
