@@ -6,7 +6,7 @@ import WilsonBlocking
 traces as in the density theorem, on isotropic periodic SU(2) lattices inside
 the established strong-coupling comparison window. -/
 namespace YangMills.PlaquetteTransfer
-open FundamentalSU2 PeriodicWilson Real
+open FundamentalSU2 PeriodicWilson WilsonPolymer Real
 noncomputable section
 variable {L : ℕ+}
 private abbrev Config (L : ℕ+) := Configuration gaugeGroup L
@@ -16,6 +16,25 @@ private def sliceEdge (s : ZMod L.val) (x : Space L) (i : Fin 3) : Edge L :=
 
 private def atSlice (s : ZMod L.val) (U : Config L) : Slice L :=
   fun e => U (sliceEdge s e.1 e.2)
+
+private theorem timeSlice_shift (s : ZMod L.val) (x : Space L) (i : Fin 3) :
+    (Fin.snoc (shift x i) s : Site L) = Fin.snoc x s + Pi.single i.castSucc 1 := by
+  funext j
+  refine Fin.lastCases ?_ (fun k => ?_) j
+  · change (Fin.snoc (shift x i) s : Site L) (Fin.last 3) =
+      (Fin.snoc x s : Site L) (Fin.last 3) + (Pi.single i.castSucc 1 : Site L) (Fin.last 3)
+    rw [Fin.snoc_last (α := fun _ : Fin 4 => ZMod L.val),
+      Fin.snoc_last (α := fun _ : Fin 4 => ZMod L.val),Pi.single_eq_of_ne (Ne.symm i.castSucc_ne_last),add_zero]
+  · by_cases h : k=i
+    · subst k; simp [shift,Fin.snoc_castSucc]
+    · have hh := Fin.castSucc_injective 3 |>.ne h
+      simp [shift,Fin.snoc_castSucc,h,hh]
+
+private theorem atSlice_gauge (s : ZMod L.val) (h : Site L → G) (U : Config L) :
+    atSlice s (gaugeAct h U) = changeGauge (fun x => h (Fin.snoc x s)) (atSlice s U) := by
+  funext e
+  obtain ⟨x,i⟩ := e
+  simp only [atSlice,gaugeAct,changeGauge,sliceEdge,timeSlice_shift]
 
 /-- Each traversal contributes once, including a repeated or reversed edge. -/
 private def pathLinks (s : ZMod L.val) {x y} (p : SlicePath L x y) : List (Edge L) :=
@@ -115,6 +134,17 @@ private theorem trace_distance (u v : G) :
 def locatedProduct (s : ZMod L.val) : List (LocatedLoop L) → Config L → ℝ
   | [], _ => 1
   | p::ps, U => loopObservable p (atSlice s U) * locatedProduct s ps U
+
+theorem locatedProduct_gauge (s : ZMod L.val) (ps : List (LocatedLoop L)) (h : Site L → G) (U : Config L) :
+    locatedProduct s ps (gaugeAct h U) = locatedProduct s ps U := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih => rw [locatedProduct,locatedProduct,ih,atSlice_gauge,loop_physical p]
+
+theorem blocked_locatedProduct_gauge (b : ℕ+) (hL : 1 < L.val) (s : ZMod L.val)
+    (ps : List (LocatedLoop L)) (h : Site (b*L) → G) (U : Config (b*L)) :
+    locatedProduct s ps (blockLinks b (gaugeAct h U)) = locatedProduct s ps (blockLinks b U) := by
+  rw [blockLinks_gauge b hL,locatedProduct_gauge]
 
 /-- An explicit word in the monoid used in the finite-volume density theorem. -/
 def sliceLoopProduct (ps : List (LocatedLoop L)) : V (Slice L) := (ps.map loopObservable).prod
@@ -242,6 +272,7 @@ theorem located_strong_coupling_physical_rate (b : ℕ+) (β βmax a amax : ℝ)
       (div_le_div_of_nonneg_right (neg_le_neg (log_le_log pos le)) ha.le)⟩
 
 #print axioms located_strong_coupling_physical_rate
+#print axioms blocked_locatedProduct_gauge
 #print axioms loopProducts_iff_list
 #print axioms blocked_located_loop_clustering
 end
