@@ -244,16 +244,12 @@ fn vec16_is_zero_w r ulong to int
   ret 1
 end
 
-note Exact bilinear flip move when U[r1] == U[r2]:
-note   U*V1*W1 + U*V2*W2 = U*(V1 + s*V2)*W1 + U*V2*(W2 - s*W1)
-note Keeps all entries bounded in [-2, +2] (tiny-shift constraint) so no blowup occurs.
-fn try_flip_u r1 ulong r2 ulong s int to int
-  b1 = mul r1 ulong 16
-  b2 = mul r2 ulong 16
-  note Dry-check tiny-shift bound |val| <= 2
+note Exact signed-collinear bilinear flip move when U[r2] = rel * U[r1] (rel in {+1, -1}):
+note   U1*V1*W1 + (rel*U1)*V2*W2 = U1*(V1 + s1*V2)*W1 + (rel*U1)*V2*(W2 - s2*W1) where s1 = s*rel, s2 = s.
+fn try_flip_u b1 ulong b2 ulong s1 int s2 int to int
   for k ulong 16
-    nv = add (get g_v4 (add b1 k)) (mul s (get g_v4 (add b2 k)))
-    nw = sub (get g_w4 (add b2 k)) (mul s (get g_w4 (add b1 k)))
+    nv = add (get g_v4 (add b1 k)) (mul s1 (get g_v4 (add b2 k)))
+    nw = sub (get g_w4 (add b2 k)) (mul s2 (get g_w4 (add b1 k)))
     if or (gt nv int 2) (lt nv int -2)
       ret 0
     end
@@ -262,20 +258,18 @@ fn try_flip_u r1 ulong r2 ulong s int to int
     end
   end
   for k2 ulong 16
-    nv2 = add (get g_v4 (add b1 k2)) (mul s (get g_v4 (add b2 k2)))
-    nw2 = sub (get g_w4 (add b2 k2)) (mul s (get g_w4 (add b1 k2)))
+    nv2 = add (get g_v4 (add b1 k2)) (mul s1 (get g_v4 (add b2 k2)))
+    nw2 = sub (get g_w4 (add b2 k2)) (mul s2 (get g_w4 (add b1 k2)))
     put g_v4 (add b1 k2) nv2
     put g_w4 (add b2 k2) nw2
   end
   ret 1
 end
 
-fn try_flip_v r1 ulong r2 ulong s int to int
-  b1 = mul r1 ulong 16
-  b2 = mul r2 ulong 16
+fn try_flip_v b1 ulong b2 ulong s1 int s2 int to int
   for k ulong 16
-    nu = add (get g_u4 (add b1 k)) (mul s (get g_u4 (add b2 k)))
-    nw = sub (get g_w4 (add b2 k)) (mul s (get g_w4 (add b1 k)))
+    nu = add (get g_u4 (add b1 k)) (mul s1 (get g_u4 (add b2 k)))
+    nw = sub (get g_w4 (add b2 k)) (mul s2 (get g_w4 (add b1 k)))
     if or (gt nu int 2) (lt nu int -2)
       ret 0
     end
@@ -284,20 +278,18 @@ fn try_flip_v r1 ulong r2 ulong s int to int
     end
   end
   for k2 ulong 16
-    nu2 = add (get g_u4 (add b1 k2)) (mul s (get g_u4 (add b2 k2)))
-    nw2 = sub (get g_w4 (add b2 k2)) (mul s (get g_w4 (add b1 k2)))
+    nu2 = add (get g_u4 (add b1 k2)) (mul s1 (get g_u4 (add b2 k2)))
+    nw2 = sub (get g_w4 (add b2 k2)) (mul s2 (get g_w4 (add b1 k2)))
     put g_u4 (add b1 k2) nu2
     put g_w4 (add b2 k2) nw2
   end
   ret 1
 end
 
-fn try_flip_w r1 ulong r2 ulong s int to int
-  b1 = mul r1 ulong 16
-  b2 = mul r2 ulong 16
+fn try_flip_w b1 ulong b2 ulong s1 int s2 int to int
   for k ulong 16
-    nu = add (get g_u4 (add b1 k)) (mul s (get g_u4 (add b2 k)))
-    nv = sub (get g_v4 (add b2 k)) (mul s (get g_v4 (add b1 k)))
+    nu = add (get g_u4 (add b1 k)) (mul s1 (get g_u4 (add b2 k)))
+    nv = sub (get g_v4 (add b2 k)) (mul s2 (get g_v4 (add b1 k)))
     if or (gt nu int 2) (lt nu int -2)
       ret 0
     end
@@ -306,8 +298,8 @@ fn try_flip_w r1 ulong r2 ulong s int to int
     end
   end
   for k2 ulong 16
-    nu2 = add (get g_u4 (add b1 k2)) (mul s (get g_u4 (add b2 k2)))
-    nv2 = sub (get g_v4 (add b2 k2)) (mul s (get g_v4 (add b1 k2)))
+    nu2 = add (get g_u4 (add b1 k2)) (mul s1 (get g_u4 (add b2 k2)))
+    nv2 = sub (get g_v4 (add b2 k2)) (mul s2 (get g_v4 (add b1 k2)))
     put g_u4 (add b1 k2) nu2
     put g_v4 (add b2 k2) nv2
   end
@@ -576,15 +568,15 @@ fn flip_graph_step_4x4 to int
   note Try signed-collinear flip moves first (O(1) preservation of 4,096 Brent equations)
   su = vec16_rel_u r1 r2
   if ne su int 0
-    ret try_flip_u r1 r2 (mul s su)
+    ret try_flip_u (mul r1 ulong 16) (mul r2 ulong 16) (mul s su) s
   end
   sv = vec16_rel_v r1 r2
   if ne sv int 0
-    ret try_flip_v r1 r2 (mul s sv)
+    ret try_flip_v (mul r1 ulong 16) (mul r2 ulong 16) (mul s sv) s
   end
   sw = vec16_rel_w r1 r2
   if ne sw int 0
-    ret try_flip_w r1 r2 (mul s sw)
+    ret try_flip_w (mul r1 ulong 16) (mul r2 ulong 16) (mul s sw) s
   end
   note Periodically fire Moosbauer-Poole +1 plus-transition to escape closed rank-49 basin
   if eq (and h ulong 31) ulong 0
