@@ -342,56 +342,227 @@ fn compact_rank4 to int
   ret dropped
 end
 
-note Exact rank-increasing split (R -> R+1, capped at 52) to escape rigid Strassen-49 local minima:
-note Splits U[r] into (U_first_nz) + (U_rest), copying V[r] and W[r] identically.
-note Preserves all 4,096 Brent equations identically and creates shared V/W pairs for flip-graph moves.
-fn split_term_4x4 to int
+note Check collinearity (+1 if v1 == v2, -1 if v1 == -v2, 0 otherwise) for U, V, W.
+fn vec16_rel_u r1 ulong r2 ulong to int
+  b1 = mul r1 ulong 16
+  b2 = mul r2 ulong 16
+  eq_pos = int 1
+  eq_neg = int 1
+  for k ulong 16
+    a = get g_u4 (add b1 k)
+    b = get g_u4 (add b2 k)
+    if ne a b
+      eq_pos = int 0
+    end
+    if ne a (sub int 0 b)
+      eq_neg = int 0
+    end
+  end
+  if eq eq_pos int 1
+    ret 1
+  end
+  if eq eq_neg int 1
+    ret -1
+  end
+  ret 0
+end
+
+fn vec16_rel_v r1 ulong r2 ulong to int
+  b1 = mul r1 ulong 16
+  b2 = mul r2 ulong 16
+  eq_pos = int 1
+  eq_neg = int 1
+  for k ulong 16
+    a = get g_v4 (add b1 k)
+    b = get g_v4 (add b2 k)
+    if ne a b
+      eq_pos = int 0
+    end
+    if ne a (sub int 0 b)
+      eq_neg = int 0
+    end
+  end
+  if eq eq_pos int 1
+    ret 1
+  end
+  if eq eq_neg int 1
+    ret -1
+  end
+  ret 0
+end
+
+fn vec16_rel_w r1 ulong r2 ulong to int
+  b1 = mul r1 ulong 16
+  b2 = mul r2 ulong 16
+  eq_pos = int 1
+  eq_neg = int 1
+  for k ulong 16
+    a = get g_w4 (add b1 k)
+    b = get g_w4 (add b2 k)
+    if ne a b
+      eq_pos = int 0
+    end
+    if ne a (sub int 0 b)
+      eq_neg = int 0
+    end
+  end
+  if eq eq_pos int 1
+    ret 1
+  end
+  if eq eq_neg int 1
+    ret -1
+  end
+  ret 0
+end
+
+fn merge_w_4x4 b1 ulong b2 ulong sg int to int
+  for k ulong 16
+    nw = add (get g_w4 (add b1 k)) (mul sg (get g_w4 (add b2 k)))
+    if or (gt nw int 2) (lt nw int -2)
+      ret 0
+    end
+  end
+  for k2 ulong 16
+    nw2 = add (get g_w4 (add b1 k2)) (mul sg (get g_w4 (add b2 k2)))
+    put g_w4 (add b1 k2) nw2
+    put g_w4 (add b2 k2) int 0
+  end
+  ret 1
+end
+
+fn merge_v_4x4 b1 ulong b2 ulong sg int to int
+  for k ulong 16
+    nv = add (get g_v4 (add b1 k)) (mul sg (get g_v4 (add b2 k)))
+    if or (gt nv int 2) (lt nv int -2)
+      ret 0
+    end
+  end
+  for k2 ulong 16
+    nv2 = add (get g_v4 (add b1 k2)) (mul sg (get g_v4 (add b2 k2)))
+    put g_v4 (add b1 k2) nv2
+    put g_v4 (add b2 k2) int 0
+  end
+  ret 1
+end
+
+fn merge_u_4x4 b1 ulong b2 ulong sg int to int
+  for k ulong 16
+    nu = add (get g_u4 (add b1 k)) (mul sg (get g_u4 (add b2 k)))
+    if or (gt nu int 2) (lt nu int -2)
+      ret 0
+    end
+  end
+  for k2 ulong 16
+    nu2 = add (get g_u4 (add b1 k2)) (mul sg (get g_u4 (add b2 k2)))
+    put g_u4 (add b1 k2) nu2
+    put g_u4 (add b2 k2) int 0
+  end
+  ret 1
+end
+
+note Moosbauer-Poole Collinear Pair Merge (R -> R - 1):
+note If two terms share collinear (+/-1) U and V, merge W2 into W1 and delete r2.
+note Symmetrically for (U,W) -> merge V and (V,W) -> merge U. Keeps |val| <= 2.
+fn try_merge_pair r1 ulong r2 ulong to int
+  su = vec16_rel_u r1 r2
+  sv = vec16_rel_v r1 r2
+  sw = vec16_rel_w r1 r2
+  b1 = mul r1 ulong 16
+  b2 = mul r2 ulong 16
+  if and (ne su int 0) (ne sv int 0)
+    ret merge_w_4x4 b1 b2 (mul su sv)
+  end
+  if and (ne su int 0) (ne sw int 0)
+    ret merge_v_4x4 b1 b2 (mul su sw)
+  end
+  if and (ne sv int 0) (ne sw int 0)
+    ret merge_u_4x4 b1 b2 (mul sv sw)
+  end
+  ret 0
+end
+
+note Scan all pairs for a Moosbauer-Poole collinear merge, then compact rank R -> R - 1.
+fn scan_collinear_merges to int
+  rk = ulong get g_rank4 0
+  merged = int 0
+  for i ulong rk bound 64
+    j = add i ulong 1
+    while lt j rk bound 64
+      if eq (try_merge_pair i j) int 1
+        merged = add merged int 1
+        break
+      end
+      j = add j ulong 1
+    end
+  end
+  if gt merged int 0
+    d = compact_rank4
+    ret d
+  end
+  ret 0
+end
+
+fn plus_check_4x4 b1 ulong b2 ulong s int to int
+  for k ulong 16
+    nu = add (get g_u4 (add b1 k)) (mul s (get g_u4 (add b2 k)))
+    nv = sub (get g_v4 (add b2 k)) (mul s (get g_v4 (add b1 k)))
+    nw = mul s (sub (get g_w4 (add b2 k)) (get g_w4 (add b1 k)))
+    if or (gt nu int 2) (lt nu int -2)
+      ret 0
+    end
+    if or (gt nv int 2) (lt nv int -2)
+      ret 0
+    end
+    if or (gt nw int 2) (lt nw int -2)
+      ret 0
+    end
+  end
+  ret 1
+end
+
+fn plus_apply_4x4 b1 ulong b2 ulong bd ulong s int to void
+  for k ulong 16
+    i1 = add b1 k
+    i2 = add b2 k
+    id = add bd k
+    u2 = get g_u4 i2
+    v1 = get g_v4 i1
+    put g_u4 i1 (add (get g_u4 i1) (mul s u2))
+    put g_v4 i2 (sub (get g_v4 i2) (mul s v1))
+    put g_u4 id u2
+    put g_v4 id v1
+    dw = sub (get g_w4 i2) (get g_w4 i1)
+    put g_w4 id (mul s dw)
+  end
+  ret
+end
+
+note Moosbauer-Poole +1 Plus-Transition (R -> R + 1, capped at 52):
+note   u1*v1*w1 + u2*v2*w2 = (u1 + s*u2)*v1*w1 + u2*(v2 - s*v1)*w2 + u2*v1*(s*w2 - s*w1)
+note Escapes rigid Strassen^2 rank-49 basin while preserving all 4,096 Brent equations identically.
+fn plus_transition_4x4 r1 ulong r2 ulong s int to int
   rk = ulong get g_rank4 0
   if ge rk ulong 52
     ret 0
   end
-  r = rem rng_next rk
-  src_b = mul r ulong 16
-  dst_b = mul rk ulong 16
-  first_k = ulong 16
-  nz_cnt = int 0
-  for k ulong 16
-    if ne (get g_u4 (add src_b k)) int 0
-      if eq first_k ulong 16
-        first_k = k
-      end
-      nz_cnt = add nz_cnt int 1
-    end
-  end
-  if lt nz_cnt int 2
+  b1 = mul r1 ulong 16
+  b2 = mul r2 ulong 16
+  if eq (plus_check_4x4 b1 b2 s) int 0
     ret 0
   end
-  for k2 ulong 16
-    put g_u4 (add dst_b k2) int 0
-    put g_v4 (add dst_b k2) (get g_v4 (add src_b k2))
-    put g_w4 (add dst_b k2) (get g_w4 (add src_b k2))
-  end
-  val = get g_u4 (add src_b first_k)
-  put g_u4 (add dst_b first_k) val
-  put g_u4 (add src_b first_k) int 0
+  plus_apply_4x4 b1 b2 (mul rk ulong 16) s
   put g_rank4 0 (int (add rk ulong 1))
   ret 1
 end
 
-note Run one randomized flip-graph step on the 4x4 tensor scheme.
-note Returns 1 if a valid flip was applied, 0 otherwise.
+note Run one randomized Moosbauer-Poole flip/plus/merge step on the 4x4 tensor scheme.
+note Returns 1 if a valid flip or plus-transition was applied, 0 otherwise.
 fn flip_graph_step_4x4 to int
   rk = ulong get g_rank4 0
   if le rk ulong 1
     ret 0
   end
   h = rng_next
-  if eq (and h ulong 255) ulong 0
-    sp = split_term_4x4
-    if eq sp int 1
-      ret 0
-    end
-  end
   r1 = rem h rk
   h2 = rng_next
   r2 = rem h2 rk
@@ -402,14 +573,22 @@ fn flip_graph_step_4x4 to int
   if eq (and h2 ulong 1) ulong 1
     s = int -1
   end
-  if eq (vec16_eq_u r1 r2) int 1
-    ret try_flip_u r1 r2 s
+  note Try signed-collinear flip moves first (O(1) preservation of 4,096 Brent equations)
+  su = vec16_rel_u r1 r2
+  if ne su int 0
+    ret try_flip_u r1 r2 (mul s su)
   end
-  if eq (vec16_eq_v r1 r2) int 1
-    ret try_flip_v r1 r2 s
+  sv = vec16_rel_v r1 r2
+  if ne sv int 0
+    ret try_flip_v r1 r2 (mul s sv)
   end
-  if eq (vec16_eq_w r1 r2) int 1
-    ret try_flip_w r1 r2 s
+  sw = vec16_rel_w r1 r2
+  if ne sw int 0
+    ret try_flip_w r1 r2 (mul s sw)
+  end
+  note Periodically fire Moosbauer-Poole +1 plus-transition to escape closed rank-49 basin
+  if eq (and h ulong 31) ulong 0
+    ret plus_transition_4x4 r1 r2 s
   end
   ret 0
 end

@@ -244,7 +244,7 @@ fn run_hunt rounds ulong to int
     did = flip_graph_step_4x4
     if eq did int 1
       flips_ok = add flips_ok ulong 1
-      d = compact_rank4
+      d = add compact_rank4 scan_collinear_merges
       if gt d int 0
         drops_total = add drops_total (ulong d)
         if lt (get g_rank4 0) int 49

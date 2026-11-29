@@ -43,6 +43,35 @@ theorem flip_move_exact (u v1 v2 w1 w2 s : Int) :
   rw [h1, h2, h3]
   omega
 
+/-- Moosbauer-Poole +1 plus-transition invariance over Int:
+    u1*v1*w1 + u2*v2*w2 = (u1 + s*u2)*v1*w1 + u2*(v2 - s*v1)*w2 + u2*v1*(s*w2 - s*w1).
+    Proves the basin-escape +1 move preserves all 4,096 Brent equations identically. -/
+theorem moosbauer_poole_plus_exact (u1 u2 v1 v2 w1 w2 s : Int) :
+    u1 * v1 * w1 + u2 * v2 * w2 =
+    (u1 + s * u2) * v1 * w1 + u2 * (v2 - s * v1) * w2 + u2 * v1 * (s * w2 - s * w1) := by
+  have h1 : (u1 + s * u2) * v1 * w1 = u1 * v1 * w1 + u2 * v1 * (s * w1) := by
+    rw [Int.add_mul, Int.add_mul]
+    have ha : s * u2 * v1 * w1 = u2 * v1 * (s * w1) := by
+      calc
+        s * u2 * v1 * w1 = u2 * s * v1 * w1 := by rw [Int.mul_comm s u2]
+        _ = u2 * (s * v1) * w1 := by rw [Int.mul_assoc u2 s v1]
+        _ = u2 * (v1 * s) * w1 := by rw [Int.mul_comm s v1]
+        _ = (u2 * v1 * s) * w1 := by rw [Int.mul_assoc u2 v1 s]
+        _ = u2 * v1 * (s * w1) := by rw [Int.mul_assoc (u2 * v1) s w1]
+    rw [ha]
+  have h2 : u2 * (v2 - s * v1) * w2 = u2 * v2 * w2 - u2 * v1 * (s * w2) := by
+    rw [Int.mul_sub, Int.sub_mul]
+    have hb : u2 * (s * v1) * w2 = u2 * v1 * (s * w2) := by
+      calc
+        u2 * (s * v1) * w2 = u2 * (v1 * s) * w2 := by rw [Int.mul_comm s v1]
+        _ = (u2 * v1 * s) * w2 := by rw [Int.mul_assoc u2 v1 s]
+        _ = u2 * v1 * (s * w2) := by rw [Int.mul_assoc (u2 * v1) s w2]
+    rw [hb]
+  have h3 : u2 * v1 * (s * w2 - s * w1) = u2 * v1 * (s * w2) - u2 * v1 * (s * w1) := by
+    rw [Int.mul_sub]
+  rw [h1, h2, h3]
+  omega
+
 /-- Kronecker rank bound: stacking 7x7 Strassen yields rank 49 < 64 (baseline for the rank < 49 hunt). -/
 theorem strassen_4x4_rank49_lt_naive : 7 * 7 < 4 * 4 * 4 := by
   decide
@@ -95,6 +124,7 @@ theorem ym_inv4_pole_free (d margin : Int) (hmargin : margin > 0) (hd : d ≥ ma
 
 #print axioms strassen_2x2_exact
 #print axioms flip_move_exact
+#print axioms moosbauer_poole_plus_exact
 #print axioms strassen_4x4_rank49_lt_naive
 #print axioms mlkem_3329_three_nibble_reconstruct
 #print axioms mlkem_fp32_exact_headroom
