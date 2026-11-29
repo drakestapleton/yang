@@ -1,0 +1,10 @@
+'RefinerySeal.strassen_2x2_exact' depends on axioms: [propext, Quot.sound]
+'RefinerySeal.flip_move_exact' depends on axioms: [propext, Quot.sound]
+'RefinerySeal.strassen_4x4_rank49_lt_naive' does not depend on any axioms
+'RefinerySeal.mlkem_3329_three_nibble_reconstruct' depends on axioms: [propext, Quot.sound]
+'RefinerySeal.mlkem_fp32_exact_headroom' does not depend on any axioms
+'RefinerySeal.mlkem_3329_pow12_mod' does not depend on any axioms
+'RefinerySeal.mlkem_3329_unsigned_barrett_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinerySeal.mldsa_8380417_shift_add_congruent' depends on axioms: [propext]
+'RefinerySeal.carry_opt_step_conserves' depends on axioms: [propext, Quot.sound]
+'RefinerySeal.ym_inv4_pole_free' depends on axioms: [propext, Classical.choice, Quot.sound]
