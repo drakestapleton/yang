@@ -4,7 +4,7 @@
 - **Repository:** `yang` (`proofs/FundamentalSU3.lean` + `proofs/SU3*.lean`)
 - **Date:** 2026-12-05 (CST)
 - **Lean / Mathlib Toolchain:** Lean `4.32.0` + cached Mathlib (`spark:~/workspace/yang-lean-bridge`, built over `PublicTheory.lean`, `PublicWilson.lean`, `WilsonPolymerBridge.lean`, `PlaquettePositiveKernel.lean`, `OpenAiYmBridge.lean`)
-- **Suite Totals:** **`16` verified Mathlib Lean 4 modules**, **`31,087` lines**, **`210/210` kernel-verified `#print axioms` declarations**, **`0` `sorry`**, **`0` `native_decide`**, strictly standard core axioms (`[propext, Classical.choice, Quot.sound]` or subsets)
+- **Suite Totals:** **`17` verified Mathlib Lean 4 modules**, **`33,373` lines**, **`240/240` kernel-verified `#print axioms` declarations**, **`0` `sorry`**, **`0` `native_decide`**, strictly standard core axioms (`[propext, Classical.choice, Quot.sound]` or subsets)
 
 ---
 
@@ -22,6 +22,8 @@ Building directly over the existing generic lattice gauge infrastructure in `yan
    - **Wave 16 / Milestone 2A (`0 < beta <= 3 / 10 = 0.300`, `+5.63%` over Wave 15 / `+81.82%` over Wave 2):** `SU3WidenedTemporalGap.lean` breaks the `beta = 0.300` barrier directly on `SU3Transfer.wilsonOperator` / `PublicWilson.wilsonLaw` for ALL `L >= 2` and ALL nonzero `v in excitedSpace (ground L beta hbeta)` via five combined analytical tightenings: (i) exact `Z_3` center-symmetric quadratic envelope `z3_pointwise_quad_bound` / `su3_z3_haar_exp_quad_bound` replacing `cH(6 beta)` with `cHZ3(beta)`, (ii) sharp `(9/8, 15/8)` `(2,2)` Weingarten quartic bound `su3_haar_re_trace_sq_mul_re_trace_sq_sharp` retaining the Frobenius inner product `Re Tr(B^* A)`, (iii) exact cubic adjugate moment bound `su3_haar_re_trace_sq_mul_re_trace_abs_le`, (iv) `t`-integrated variance Cauchy–Schwarz path coupling `gibbs_tilt_tv_le_half_sqrt_int_var` with single-plaquette slot telescoping (`su3_single_slot_tv_bound`, `su3_end_slot_tv_bound`), and (v) exact 3-interval rational certificate `su3RowWidened_lt_one_of_le_0300` (`su3RowWidened (3 / 10) ~ 0.99856 < 1`), yielding `su3_widened_unconditional_spectral_mass_gap_at_0300` and `su3_widened_plaquette_spectral_edge_at_0300`.
 4. **First-Principles 4D `SU(3)` Large-Field Peierls Exponential Suppression (Foundational Balaban Lemma #1 in Mathlib):**
    - **Wave 16 / Milestone 2B (`∀ beta > 0, ∀ delta > 0, ∀ L = 2M >= 2`):** `SU3LargeFieldPeierls.lean` proves directly on `PublicWilson.wilsonLaw su3GaugeGroup` on every even 4D periodic torus `(2M)^4`: (i) explicit positive Haar probability lower bound on Frobenius balls `su3Haar_frobBall_ge` yielding the volume-uniform normalized partition function lower bound `su3_wilson_partition_lower_bound`, (ii) abstract Fröhlich–Israel–Lieb–Simon chessboard inequality (`fils_chessboard_inequality`), site-hyperplane and bond-midpoint 4D reflection-positivity Cauchy–Schwarz (`site_hyperplane_rp_cs`, `bond_midpoint_rp_cs`), and the full 4D Osterwalder–Seiler hypercubic plaquette chessboard inequality (`su3_4d_plaquette_chessboard`), and (iii) the **Volume-Uniform 4D `SU(3)` Large-Field Peierls Exponential Suppression Theorem** (`su3_4d_large_field_peierls` and mixed-orientation `su3_4d_large_field_peierls_mixed`), with explicit weak-coupling exponential decay `< 1` (`su3_peierls_weak_coupling_decay_exists`, and explicit numeric specialization `su3_peierls_explicit_decay_at_half` at `delta = 1/2, eps = 1/8, beta >= 1444`).
+5. **First-Principles 4D `SU(3)` Gauge-Covariant `2^4`-Block Axial Gauge, Small-Field/Large-Field Decomposition & Factorized Polymer Decoupling (Foundational Balaban Lemma #2 in Mathlib):**
+   - **Phase 2 / Milestone 2A (`∀ M >= 1` on `(2M)^4`):** `SU3BalabanBlockStep.lean` builds directly on `PublicWilson.wilsonLaw su3GaugeGroup`, `SU3LargeFieldPeierls.lean` (`su3_4d_large_field_peierls_mixed`), `SU3BlockingAndContinuumBridge.lean` (`su3BlockSite`, `su3BlockLinks`), and `WilsonPolymerBridge.lean` (`PolymerModel.kotecky_preiss_partition_nonvanishing_and_ratio`), proving: (i) exact `2^4`-hypercube spanning-tree axial gauge (`16` sites, `15 M^4` tree links fixed to `I_3`, `49 M^4` dynamical links = `17 M^4` interior loop + `32 M^4` boundary-crossing), exact preservation of `wilsonEnergy` and `su3BlockLinks 2`, exact coarse-link identification `su3BlockLinks 2 (blockAxialFix M U) (y, mu) = blockAxialFix M U (2y + e_mu, mu)`, exact Balaban coarse gauge covariance (`blockAxialFix_coarse_gauge_covariant`), and **exact zero-Jacobian Haar invariance** (`blockAxialFix_haar_zero_jacobian`, `blockAxial_wilsonLaw_eq`); (ii) exact pointwise small-field / large-field block indicator decomposition (`block_small_large_indicator_decomposition`, `block_indicator_product_eq_ite`) wired directly into `su3_4d_large_field_peierls_mixed` to prove the volume-uniform large-field polymer activity bound `blockLargeFieldActivity eps beta delta = 96 * peierlsFactor^(1/6) -> 0` as `beta -> infinity` (`su3_4d_block_large_field_peierls_bound`, `blockLargeFieldActivity_tendsto_zero`, `blockLargeFieldActivity_explicit_decay_at_half` at `beta >= 1584`, `block_large_field_kotecky_preiss_exists`); and (iii) exact 3-way block action decomposition (`24` strictly interior + `48` face-bridge + `24` purely-boundary corner = `96` plaquettes/block, `block_action_exact_three_way_split`), exact nonlinear `2^4`-block quadratic fluctuation gap `(1/48) * sum_{17 interior loop links} ||U_e - I_3||_F^2 <= blockInteriorEnergy M y U` (`su3_block_interior_quadratic_fluctuation_gap`, `su3_small_field_interior_link_radius`), exact multi-block factorization of the interior Boltzmann integral (`su3_block_interior_factorized_integral`), strict volume-independent `O(1)`-per-face bridge bound (`su3_face_bridge_O1_per_face_bound`, `su3_face_bridge_small_field_O1_bound`), and uniform-in-`M` Kotecký–Preiss convergence of the factorized face-bridge polymer gas (`su3_face_bridge_polymer_decoupling_kp`, `face_bridge_kp_explicit_kappa` at `kappa = 1/46`), avoiding Paper `#375`'s monolithic `O(M^4)` extensivity barrier.
 
 ---
 
@@ -29,16 +31,16 @@ Building directly over the existing generic lattice gauge infrastructure in `yan
 
 | Layer | Claim Scope | Exact Status | Open Boundary |
 | --- | --- | --- | --- |
-| **Layer 1: Mathlib Lean 4.32.0 Measure-to-Gap & Peierls Suite (`16` modules)** | 4D `SU(3)` Wilson lattice gauge theory (`L >= 2`, fixed lattice spacing `a > 0`), full Hilbert space `excitedSpace (ground L beta hbeta)`, unconditional mass gap for `0 < beta <= 3 / 10 = 0.300` + volume-uniform 4D Large-Field Peierls exponential suppression for ALL `beta > 0, delta > 0, L = 2M >= 2` (plus positive-cone / open-ball / adjoint-RP boundary results) | **PROVED** (`210/210` `#print axioms`, `0 sorry`, `0 native_decide`, standard axioms only) | Does **NOT** prove a mass gap for `beta > 0.300` in Mathlib; does **NOT** prove the Clay continuum limit `a -> 0` |
-| **Layer 2: Broken-Model Negative Controls (`neg_ctrl_*`)** | Explicit counterexamples inside the Lean modules proving sharpness and non-vacuity (`beta = 0.24` / `0.29` / `0.31`, Wave 15 `deg = 14` fails at `0.300`, `deg = 18` fails at `0.284`, `U(3) \ SU(3)` breaks cubic cofactor bound and `Re Tr >= -3/2` / `|Re<W0, W2 - W1>| <= 9/2`, Peierls `delta = 0` gives probability `1`, `beta < 0` reverses Wilson action preference, zero-radius Frobenius ball has Haar measure `0`, real-trace-only fails `SU(3)` conjugacy, `beta_8 < 0` breaks reflection positivity, periodic temporal gauge Polyakov obstruction) | **PROVED** in Lean 4 kernel inside the same 16 modules | Guard against vacuous theorems or weakened hypotheses |
+| **Layer 1: Mathlib Lean 4.32.0 Measure-to-Gap, Peierls & Balaban Block-Step Suite (`17` modules)** | 4D `SU(3)` Wilson lattice gauge theory (`L >= 2`, fixed lattice spacing `a > 0`), full Hilbert space `excitedSpace (ground L beta hbeta)`, unconditional mass gap for `0 < beta <= 3 / 10 = 0.300` + volume-uniform 4D Large-Field Peierls exponential suppression (`∀ beta > 0, delta > 0, L = 2M >= 2`) + Foundational Balaban Lemma #2 (`2^4`-block spanning-tree axial gauge with exact zero-Jacobian Haar invariance, small/large-field block decomposition, nonlinear `1/48` interior quadratic fluctuation gap, and uniform-in-`M` factorized Kotecký–Preiss polymer decoupling) | **PROVED** (`240/240` `#print axioms`, `0 sorry`, `0 native_decide`, standard axioms only) | Does **NOT** prove a mass gap for `beta > 0.300` in Mathlib yet; does **NOT** prove the Clay continuum limit `a -> 0` |
+| **Layer 2: Broken-Model Negative Controls (`neg_ctrl_*`)** | Explicit counterexamples inside the Lean modules proving sharpness and non-vacuity (`16` interior edges create a plaquette cycle obstruction in `Q_4`, unfixed tree breaks the interior quadratic gap, `rho_LF >= 96 > 1` at `beta = 0`, monolithic `M^4 * eps_0` diverges with volume, `beta = 0.24` / `0.29` / `0.31`, Wave 15 `deg = 14` fails at `0.300`, `deg = 18` fails at `0.284`, `U(3) \ SU(3)` breaks cubic cofactor bound and `Re Tr >= -3/2` / `|Re<W0, W2 - W1>| <= 9/2`, Peierls `delta = 0` gives probability `1`, `beta < 0` reverses Wilson action preference, zero-radius Frobenius ball has Haar measure `0`, real-trace-only fails `SU(3)` conjugacy, `beta_8 < 0` breaks reflection positivity, periodic temporal gauge Polyakov obstruction) | **PROVED** in Lean 4 kernel inside the same 17 modules | Guard against vacuous theorems or weakened hypotheses |
 | **Layer 3: Cross-Platform `OMSC01` Capsules (Waves 2, 7, 10, 15, 16)** | Pure seeded `OM-2` deterministic arithmetic verifiers and 3-node bit-exact `672`-byte `OMSC01` capsules (`MacBook == Spark Grace == Pi 5`) | **VERIFIED** (`#345`, `#354`, `#359` live on Zenodo HTTP `200`; Waves 15–16 staged for publication) | Cryptographic arithmetic witnesses; Lean 4 Mathlib kernel remains the authoritative formal proof |
 | **Layer 4: Clay Millennium Continuum Limit (`a -> 0`) & Crossover Canyon** | Bridging the finite-coupling crossover canyon (`[0.300, 8.8]` in Mathlib vs live Paper `#362` https://zenodo.org/records/24855285) and constructing the interacting 4D `SU(3)` continuum quantum field theory (`a -> 0`) | **EXPLICITLY OPEN (`NOT_PROVED`)** | Neither the remaining crossover canyon nor the continuum limit `a -> 0` is claimed as proved |
 
 ---
 
-## 3. Complete 16-Module Manifest & SHA-256 Hashes
+## 3. Complete 17-Module Manifest & SHA-256 Hashes
 
-All 16 modules live in `proofs/` and match byte-for-byte with the kernel-verified build in `spark:~/workspace/yang-lean-bridge`:
+All 17 modules live in `proofs/` and match byte-for-byte with the kernel-verified build in `spark:~/workspace/yang-lean-bridge`:
 
 | Wave / Paper | Module (`proofs/...`) | Lines | `#print axioms` | SHA-256 |
 | --- | --- | ---: | ---: | --- |
@@ -58,7 +60,8 @@ All 16 modules live in `proofs/` and match byte-for-byte with the kernel-verifie
 | Wave 15 (M1F) | `proofs/SU3TemporalGaugeGap.lean` | `3,558` | `15` | `067e210a0db53f625d2222e8cc11873db0824511d3958351e10724569040c4f8` |
 | Wave 16 (M2B) | `proofs/SU3LargeFieldPeierls.lean` | `3,350` | `17` | `bee3a5dee0cd27c24f97fc15c971f891284c2761133a6656961855d48d4472a3` |
 | Wave 16 (M2A) | `proofs/SU3WidenedTemporalGap.lean` | `4,295` | `21` | `cade030648b444b5ca0c13488a04b3cbeaac8e585dcf57758ab965b2cc700881` |
-| **TOTAL** | **`16` Mathlib `SU(3)` modules** | **`31,087`** | **`210`** | **`0` `sorry`, `0` `native_decide`, standard core axioms only** |
+| Phase 2 (M2A) | `proofs/SU3BalabanBlockStep.lean` | `2,286` | `30` | `03697546252c982a25583dc2ec4c9428519baac3bfc7b915d52eb9818af42f1f` |
+| **TOTAL** | **`17` Mathlib `SU(3)` modules** | **`33,373`** | **`240`** | **`0` `sorry`, `0` `native_decide`, standard core axioms only** |
 
 ---
 
@@ -73,10 +76,46 @@ taskset -c 0-3 ~/.elan/bin/lake build \
   SU3PlaquetteHilbert SU3PlaquetteVacuum SU3StrongCouplingClustering SU3LoopDensityAndGap \
   SU3SharpClusteringGap SU3MultiLoopOpenBall SU3BlockingAndContinuumBridge \
   SU3ThreeOpTransferGap SU3AdjointReflectionPositivity SU3TemporalGaugeGap \
-  SU3LargeFieldPeierls SU3WidenedTemporalGap
+  SU3LargeFieldPeierls SU3WidenedTemporalGap SU3BalabanBlockStep
 ```
 
-Final Wave 16 module build output (`SU3LargeFieldPeierls.lean` + `SU3WidenedTemporalGap.lean`, `0` errors, `0` warnings, `BUILD_RC=0`):
+Final Phase 2 Milestone 2A module build output (`SU3BalabanBlockStep.lean`, `0` errors, `0` warnings, `BUILD_RC=0`, `30/30` `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`):
+
+```text
+info: SU3BalabanBlockStep.lean:2254:0: 'YangMills.SU3BalabanBlock.blockFineSite_zero_eq_su3BlockSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2255:0: 'YangMills.SU3BalabanBlock.card_blockTreeEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2256:0: 'YangMills.SU3BalabanBlock.card_blockDynEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2257:0: 'YangMills.SU3BalabanBlock.blockAxialFix_eq_one_on_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2258:0: 'YangMills.SU3BalabanBlock.blockAxialFix_preserves_wilsonEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2259:0: 'YangMills.SU3BalabanBlock.blockAxialFix_preserves_su3BlockLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2260:0: 'YangMills.SU3BalabanBlock.blockAxialFix_coarse_link_eq_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2261:0: 'YangMills.SU3BalabanBlock.blockAxialFix_coarse_gauge_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2262:0: 'YangMills.SU3BalabanBlock.blockAxialFix_haar_zero_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2263:0: 'YangMills.SU3BalabanBlock.blockAxial_wilsonLaw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2264:0: 'YangMills.SU3BalabanBlock.block_small_large_indicator_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2265:0: 'YangMills.SU3BalabanBlock.block_indicator_product_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2266:0: 'YangMills.SU3BalabanBlock.su3_4d_block_large_field_peierls_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2267:0: 'YangMills.SU3BalabanBlock.blockLargeFieldActivity_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2268:0: 'YangMills.SU3BalabanBlock.blockLargeFieldActivity_explicit_decay_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2269:0: 'YangMills.SU3BalabanBlock.block_large_field_kotecky_preiss_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2270:0: 'YangMills.SU3BalabanBlock.blockInteriorEnergy_eq_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2271:0: 'YangMills.SU3BalabanBlock.blockCornerPlaq_indep_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2272:0: 'YangMills.SU3BalabanBlock.block_action_exact_three_way_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2273:0: 'YangMills.SU3BalabanBlock.su3_block_interior_quadratic_fluctuation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2274:0: 'YangMills.SU3BalabanBlock.su3_small_field_interior_link_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2275:0: 'YangMills.SU3BalabanBlock.su3_face_bridge_O1_per_face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2276:0: 'YangMills.SU3BalabanBlock.su3_face_bridge_small_field_O1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2277:0: 'YangMills.SU3BalabanBlock.su3_block_interior_factorized_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2278:0: 'YangMills.SU3BalabanBlock.su3_face_bridge_polymer_decoupling_kp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2279:0: 'YangMills.SU3BalabanBlock.face_bridge_kp_explicit_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2280:0: 'YangMills.SU3BalabanBlock.neg_ctrl_sixteen_edges_create_cycle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2281:0: 'YangMills.SU3BalabanBlock.neg_ctrl_unfixed_tree_breaks_quadratic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2282:0: 'YangMills.SU3BalabanBlock.neg_ctrl_large_field_rho_gt_one_at_beta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SU3BalabanBlockStep.lean:2283:0: 'YangMills.SU3BalabanBlock.neg_ctrl_monolithic_extensivity_wall_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8677 jobs).
+```
+
+Prior Wave 16 module build output (`SU3LargeFieldPeierls.lean` + `SU3WidenedTemporalGap.lean`, `0` errors, `0` warnings, `BUILD_RC=0`):
 
 ```text
 info: SU3LargeFieldPeierls.lean:3331:0: 'YangMills.SU3Peierls.su3Haar_frobBall_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -128,6 +167,6 @@ Build completed successfully (8678 jobs).
 - Wave 7 (Paper `#354`): https://zenodo.org/records/24853323 (`HTTP 200`)
 - Wave 10 (Paper `#359`): https://zenodo.org/records/24854740 (`HTTP 200`)
 - Reference RG floor (Paper `#362`): https://zenodo.org/records/24855285 (`HTTP 200`)
-- **Broken-Model Negative Controls (`broken_model_controls`):** `PASS` (`neg_ctrl_su3RowWidened_gt_one_at_031`, `neg_ctrl_wave15_deg14_fails_at_030`, `neg_ctrl_u3_breaks_re_trace_floor_and_ip27`, `neg_ctrl_peierls_delta_zero_prob_one`, `neg_ctrl_peierls_negative_beta_reverses_action`, `neg_ctrl_peierls_zero_radius_haar_zero`, `neg_ctrl_su3RowTemporal_gt_one_at_029`, `neg_ctrl_unfixed_deg18_fails_at_0284`, `neg_ctrl_periodic_temporal_gauge_holonomy_obstruction`, `neg_ctrl_u3_violates_su3_cubic_cofactor_bound`, `neg_ctrl_su3RowSharp_gt_one_at_024`, `neg_ctrl_real_trace_alone_fails_su3_conjugacy`, `neg_ctrl_pos_mirror_012_008_006_strictly_pos`, `neg_ctrl_cos2_pos_b_is_posDef`, and `neg_ctrl_single_adj_plaquette_even_power_nonneg` all kernel-checked in Lean 4, proving non-vacuity).
+- **Broken-Model Negative Controls (`broken_model_controls`):** `PASS` (`neg_ctrl_sixteen_edges_create_cycle_obstruction`, `neg_ctrl_unfixed_tree_breaks_quadratic_gap`, `neg_ctrl_large_field_rho_gt_one_at_beta_zero`, `neg_ctrl_monolithic_extensivity_wall_diverges`, `neg_ctrl_su3RowWidened_gt_one_at_031`, `neg_ctrl_wave15_deg14_fails_at_030`, `neg_ctrl_u3_breaks_re_trace_floor_and_ip27`, `neg_ctrl_peierls_delta_zero_prob_one`, `neg_ctrl_peierls_negative_beta_reverses_action`, `neg_ctrl_peierls_zero_radius_haar_zero`, `neg_ctrl_su3RowTemporal_gt_one_at_029`, `neg_ctrl_unfixed_deg18_fails_at_0284`, `neg_ctrl_periodic_temporal_gauge_holonomy_obstruction`, `neg_ctrl_u3_violates_su3_cubic_cofactor_bound`, `neg_ctrl_su3RowSharp_gt_one_at_024`, `neg_ctrl_real_trace_alone_fails_su3_conjugacy`, `neg_ctrl_pos_mirror_012_008_006_strictly_pos`, `neg_ctrl_cos2_pos_b_is_posDef`, and `neg_ctrl_single_adj_plaquette_even_power_nonneg` all kernel-checked in Lean 4, proving non-vacuity).
 - **Compute Scope:** CPU-only formal verification (pure Lean 4 Mathlib formalization; no hardware accelerator execution claimed).
 - **AI Provenance Disclosure:** M. Drake Stapleton is the sole human author; Antigravity AI tooling assisted with proof engineering and verification under strict Lean 4 kernel checking.
