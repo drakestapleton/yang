@@ -8,6 +8,7 @@ defaultTargets = [
   "SU3BalabanSub250UVCollapse",
   "SU3BalabanSub100UVCollapse",
   "SU3BalabanBlockedMeasureLink",
+  "SU3BalabanSmallFieldBridgeDischarge",
   "SU3BlockDSW1Gap",
   "SU3OperatorGapBridge"
 ]
@@ -219,6 +220,10 @@ srcDir = "proofs"
 
 [[lean_lib]]
 name = "SU3BalabanBlockedMeasureLink"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanSmallFieldBridgeDischarge"
 srcDir = "proofs"
 
 [[lean_lib]]
