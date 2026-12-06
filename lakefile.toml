@@ -252,6 +252,10 @@ name = "SU3BalabanPolymerLocalizedLFCluster"
 srcDir = "proofs"
 
 [[lean_lib]]
+name = "SU3BalabanUnconditionalChromaticPeierls"
+srcDir = "proofs"
+
+[[lean_lib]]
 name = "UfbiMassGap"
 srcDir = "proofs"
 
