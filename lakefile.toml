@@ -1,0 +1,215 @@
+name = "yang"
+version = "0.1.0"
+defaultTargets = [
+  "OpenAiYmBridge",
+  "SU3AdjointReflectionPositivity",
+  "SU3BalabanAveragedBlockSpin",
+  "SU3MakeenkoMigdalM3Mathlib",
+  "SU3BalabanSub250UVCollapse",
+  "SU3BlockDSW1Gap"
+]
+
+[leanOptions]
+maxHeartbeats = 400000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[require]]
+name = "ym_core"
+git = "https://github.com/yang-mills-group/openai-ym-20261028.git"
+rev = "3456e5e75cf8d4cd558955a5c7638fba2d68f464"
+
+[[lean_lib]]
+name = "OpenAiYmBridge"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "DobrushinShlosman"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "WilsonPolymerBridge"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "PhaseFourBridge"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "PlaquetteKernelTrace"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "PlaquetteKernelCycle"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "PlaquettePositiveKernel"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "FundamentalSU3"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3PlaquetteTransfer"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3PlaquettePositivity"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3PlaquetteHilbert"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3PlaquetteVacuum"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3HaarWeingarten"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3StrongCouplingClustering"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3LoopDensityAndGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3SharpClusteringGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MultiLoopOpenBall"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BlockingAndContinuumBridge"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3ThreeOpTransferGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3AdjointReflectionPositivity"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3TemporalGaugeGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3LargeFieldPeierls"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3WidenedTemporalGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanBlockStep"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3PolymerOrW1Gap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3CasimirW1TightGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanMultiStepInduct"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanSharpLiePeierls"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanBackgroundGaussian"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanAveragedBlockSpin"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3NonzeroPolymerHandoff"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MakeenkoMigdalCerts"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MakeenkoMigdalMathlib"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanHaarJacobian"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanPolymerReblock"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MakeenkoMigdalM3Certs"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanParityUVCollapse"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanSharpUVCollapse"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanTwoLoopUVBridge"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanSub10kUVCollapse"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MakeenkoMigdalM3Mathlib"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MakeenkoMigdalM3Core"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3MakeenkoMigdalM3Depth2"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanSub1kUVCollapse"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanSub250UVCollapse"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BlockDSW1Gap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "UfbiMassGap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "RefinerySeal"
+srcDir = "proofs"

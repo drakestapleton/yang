@@ -4,6 +4,50 @@ Connected repo of [`omega-mv`](https://interplane.io/drakestapleton/omega-mv) (p
 
 Zero C, zero Python, zero Rust, zero `libcuda.so.1` on the execution path: every host driver and native SM121 GPU SASS kernel is compiled directly by `seed/out/omc` into static AArch64 ELF binaries running over `/dev/nvidia*` on DGX Spark GB10.
 
+## Reproducing the Lean 4 + Mathlib Formal Proof Suite (1-Command `lake build`)
+
+**What this unlocks:** Any outside auditor can clone `yang` and independently kernel-verify the entire 39-module 4D $SU(3)$ Yang–Mills + 7-module OpenAI-YM bridge Lean 4 / Mathlib proof suite directly from this repository in a single `lake build` command — with zero manual file copying, zero unpublished bridge directories, and every dependency pinned to an exact Git commit in [`lean-toolchain`](lean-toolchain), [`lakefile.toml`](lakefile.toml), and [`lake-manifest.json`](lake-manifest.json).
+
+### Quick Start (Fresh Machine)
+
+Requires [`elan`](https://github.com/leanprover/elan) (which automatically installs `leanprover/lean4:v4.32.0` from `lean-toolchain`):
+
+```sh
+git clone https://interplane.io/drakestapleton/yang.git   # mirror: https://github.com/drakestapleton/yang.git
+cd yang
+lake exe cache get   # fetches prebuilt Mathlib .oleans (~15-30s; skips compiling Mathlib from scratch)
+lake build           # builds all 6 leaf defaultTargets (all 39 SU(3) + 7 bridge/kernel modules + WilsonPublic)
+```
+
+Or check individual headline targets directly:
+
+```sh
+# Fast core bridge + SU(3) definition check (< 4 GiB RAM)
+lake build OpenAiYmBridge FundamentalSU3
+
+# Standalone zero-dependency Lean 4 modules (< 1s)
+lake build UfbiMassGap RefinerySeal
+
+# Headline 4D SU(3) Mathlib targets
+lake build SU3BlockDSW1Gap              # True-joint 4-edge Block-DS mass gap through beta <= 0.467 (L >= 3)
+lake build SU3CasimirW1TightGap         # Single-link Casimir-Stein W1 mass gap through beta <= 0.451 (L >= 2)
+lake build SU3MakeenkoMigdalM3Mathlib   # Makeenko-Migdal + OSRP dual-SOS crossover brackets (beta = 0.5..6.0)
+lake build SU3BalabanAveragedBlockSpin  # Balaban 8-path averaged block-spin & soft-Gaussian kernel
+lake build SU3BalabanSub250UVCollapse   # Sub-250 UV Balaban RG collapse & 2-loop R_Lambda matching
+```
+
+### Pinned Toolchain & Third-Party Interface Contract
+
+| Component | Exact Pin | Scope |
+|---|---|---|
+| Lean 4 toolchain | `leanprover/lean4:v4.32.0` | [`lean-toolchain`](lean-toolchain) |
+| Mathlib 4 | `81a5d257c8e410db227a6665ed08f64fea08e997` | [`lakefile.toml`](lakefile.toml) / [`lake-manifest.json`](lake-manifest.json) |
+| Third-party `ym_core` (`WilsonPublic`) | [`yang-mills-group/openai-ym-20261028`](https://github.com/yang-mills-group/openai-ym-20261028) @ `3456e5e75cf8d4cd558955a5c7638fba2d68f464` | Supplies `PublicTheory`, `PublicWilson`, and `ChallengeSpec` **only** (`Challenge.lean` is never imported or built) |
+| First-party `yang` proof suite | `proofs/*.lean` (`srcDir = "proofs"`) | `46` Mathlib modules (`39` `SU(3)` + `7` bridge/kernel) + `2` standalone (`UfbiMassGap`, `RefinerySeal`); see [`evidence/su3_lean_suite_receipt.md`](evidence/su3_lean_suite_receipt.md) |
+
+- **Verified Clean-Clone Gate (`CPU_ONLY`, DGX Spark AArch64, zero pre-existing `.lake`):** Full `lake build` completed cleanly across all **`8,710` jobs** (`0` errors, `sorry_count: 0`, `native_decide_count: 0`, `CHALLENGE_BUILT=0`, **`818`** Mathlib + **`17`** standalone `#print axioms` declarations with standard core `axioms: [propext, Classical.choice, Quot.sound]` or subsets, `broken_model_controls: PASS` across all `neg_ctrl_*` declarations recorded in [`evidence/su3_lean_suite_receipt.md`](evidence/su3_lean_suite_receipt.md)).
+- **Memory note:** Core targets (`OpenAiYmBridge`, `FundamentalSU3`, `UfbiMassGap`, `RefinerySeal`) build in `< 4 GiB` RAM; full leaf rebuilds including `SU3CasimirW1TightGap` and `SU3BalabanSub250UVCollapse` reach `~18.5 GiB` peak RSS, so `>= 24 GiB` RAM is recommended for the full default `lake build`.
+
 ## Finite-volume plaquette spectrum
 
 At β = 2.3, native GB10 measurements on periodic $8^3$ spatial boxes resolve the connected spatial 01 plaquette through two time steps with both estimators at temporal extents 8 and 16. The effective energy falls over the first two separations. Lean proves the finite Wilson trace and constructs the positive energy measure of this same centered observable in the long-time limit at fixed volume. [Data and uncertainties](evidence/plaquette_spectrum/README.md) · [Transfer-matrix identity](evidence/plaquette_spectrum/transfer.md)
