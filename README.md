@@ -6,7 +6,7 @@ Zero C, zero Python, zero Rust, zero `libcuda.so.1` on the execution path: every
 
 ## Reproducing the Lean 4 + Mathlib Formal Proof Suite (1-Command `lake build`)
 
-**What this unlocks:** Any outside auditor can clone `yang` and independently kernel-verify the entire 44-module 4D $SU(3)$ Yang–Mills + 7-module OpenAI-YM bridge Lean 4 / Mathlib proof suite directly from this repository in a single `lake build` command — with zero manual file copying, zero unpublished bridge directories, and every dependency pinned to an exact Git commit in [`lean-toolchain`](lean-toolchain), [`lakefile.toml`](lakefile.toml), and [`lake-manifest.json`](lake-manifest.json).
+**What this unlocks:** Any outside auditor can clone `yang` and independently kernel-verify the entire 45-module 4D $SU(3)$ Yang–Mills + 7-module OpenAI-YM bridge Lean 4 / Mathlib proof suite directly from this repository in a single `lake build` command — with zero manual file copying, zero unpublished bridge directories, and every dependency pinned to an exact Git commit in [`lean-toolchain`](lean-toolchain), [`lakefile.toml`](lakefile.toml), and [`lake-manifest.json`](lake-manifest.json).
 
 ### Quick Start (Fresh Machine)
 
@@ -16,7 +16,7 @@ Requires [`elan`](https://github.com/leanprover/elan) (which automatically insta
 git clone https://interplane.io/drakestapleton/yang.git   # mirror: https://github.com/drakestapleton/yang.git
 cd yang
 lake exe cache get   # fetches prebuilt Mathlib .oleans (~15-30s; skips compiling Mathlib from scratch)
-lake build           # builds all 11 leaf defaultTargets (all 44 SU(3) + 7 bridge/kernel modules + WilsonPublic)
+lake build           # builds all 12 leaf defaultTargets (all 45 SU(3) + 7 bridge/kernel modules + WilsonPublic)
 ```
 
 Or check individual headline targets directly:
@@ -38,6 +38,7 @@ lake build SU3BalabanSub100UVCollapse   # Sub-100 all-M UV Balaban RG collapse (
 lake build SU3BalabanBlockedMeasureLink        # Direct soft-blocked Wilson measure, SF/LF Fubini-Peierls & Radon-Nikodym 7-species link
 lake build SU3BalabanSmallFieldBridgeDischarge # Unconditional SmallFieldClusterBridge discharge, Duhamel/BCH/4D-conformal & M=1 exact absorption
 lake build SU3BalabanVolumeUniformMayerReexpansion # Volume-uniform M>=2 coupled-integral Mayer cluster re-expansion & sub-critical KP (1/2)^D clustering
+lake build SU3BalabanNonlinearEdgeMayerFactor      # Exact O(r^3) soft-kernel cancellation, pointwise |f_e|<=1/(1024e) discharge & zero-hyp wilsonLaw/softBlockedWilsonLaw clustering
 lake build SU3OperatorGapBridge                # Operator-norm transfer mass gap, Degree-14 Knabe & Lieb-Robinson/Hastings-Koma bridge
 ```
 
@@ -48,7 +49,7 @@ lake build SU3OperatorGapBridge                # Operator-norm transfer mass gap
 | Lean 4 toolchain | `leanprover/lean4:v4.32.0` | [`lean-toolchain`](lean-toolchain) |
 | Mathlib 4 | `81a5d257c8e410db227a6665ed08f64fea08e997` | [`lakefile.toml`](lakefile.toml) / [`lake-manifest.json`](lake-manifest.json) |
 | Third-party `ym_core` (`WilsonPublic`) | [`yang-mills-group/openai-ym-20261028`](https://github.com/yang-mills-group/openai-ym-20261028) @ `3456e5e75cf8d4cd558955a5c7638fba2d68f464` | Supplies `PublicTheory`, `PublicWilson`, and `ChallengeSpec` **only** (`Challenge.lean` is never imported or built) |
-| First-party `yang` proof suite | `proofs/*.lean` (`srcDir = "proofs"`) | `51` Mathlib modules (`44` `SU(3)` + `7` bridge/kernel) + `2` standalone (`UfbiMassGap`, `RefinerySeal`); see [`evidence/su3_lean_suite_receipt.md`](evidence/su3_lean_suite_receipt.md) |
+| First-party `yang` proof suite | `proofs/*.lean` (`srcDir = "proofs"`) | `52` Mathlib modules (`45` `SU(3)` + `7` bridge/kernel) + `2` standalone (`UfbiMassGap`, `RefinerySeal`); see [`evidence/su3_lean_suite_receipt.md`](evidence/su3_lean_suite_receipt.md) |
 
 - **Verified Clean-Clone Gate (`CPU_ONLY`, DGX Spark AArch64, zero pre-existing `.lake`):** Full `lake build` completed cleanly across all **`8,710` jobs** (`0` errors, `sorry_count: 0`, `native_decide_count: 0`, `CHALLENGE_BUILT=0`, **`818`** Mathlib + **`17`** standalone `#print axioms` declarations with standard core `axioms: [propext, Classical.choice, Quot.sound]` or subsets, `broken_model_controls: PASS` across all `neg_ctrl_*` declarations recorded in [`evidence/su3_lean_suite_receipt.md`](evidence/su3_lean_suite_receipt.md)).
 - **Memory note:** Core targets (`OpenAiYmBridge`, `FundamentalSU3`, `UfbiMassGap`, `RefinerySeal`) build in `< 4 GiB` RAM; full leaf rebuilds including `SU3CasimirW1TightGap` and `SU3BalabanSub250UVCollapse` reach `~18.5 GiB` peak RSS, so `>= 24 GiB` RAM is recommended for the full default `lake build`.

@@ -10,6 +10,7 @@ defaultTargets = [
   "SU3BalabanBlockedMeasureLink",
   "SU3BalabanSmallFieldBridgeDischarge",
   "SU3BalabanVolumeUniformMayerReexpansion",
+  "SU3BalabanNonlinearEdgeMayerFactor",
   "SU3BlockDSW1Gap",
   "SU3OperatorGapBridge"
 ]
@@ -229,6 +230,10 @@ srcDir = "proofs"
 
 [[lean_lib]]
 name = "SU3BalabanVolumeUniformMayerReexpansion"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanNonlinearEdgeMayerFactor"
 srcDir = "proofs"
 
 [[lean_lib]]
