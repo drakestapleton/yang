@@ -7,7 +7,8 @@ defaultTargets = [
   "SU3MakeenkoMigdalM3Mathlib",
   "SU3BalabanSub250UVCollapse",
   "SU3BalabanSub100UVCollapse",
-  "SU3BlockDSW1Gap"
+  "SU3BlockDSW1Gap",
+  "SU3OperatorGapBridge"
 ]
 
 [leanOptions]
@@ -209,6 +210,10 @@ srcDir = "proofs"
 
 [[lean_lib]]
 name = "SU3BlockDSW1Gap"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3OperatorGapBridge"
 srcDir = "proofs"
 
 [[lean_lib]]
