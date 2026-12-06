@@ -13,6 +13,7 @@ defaultTargets = [
   "SU3BalabanNonlinearEdgeMayerFactor",
   "SU3BalabanMultiStepSymanzikMayer",
   "SU3BalabanNonlocalCovSaddleMayer",
+  "SU3BalabanPolymerLocalizedLFCluster",
   "SU3BlockDSW1Gap",
   "SU3OperatorGapBridge"
 ]
@@ -244,6 +245,10 @@ srcDir = "proofs"
 
 [[lean_lib]]
 name = "SU3BalabanNonlocalCovSaddleMayer"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3BalabanPolymerLocalizedLFCluster"
 srcDir = "proofs"
 
 [[lean_lib]]
