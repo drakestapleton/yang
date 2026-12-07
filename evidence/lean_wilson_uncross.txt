@@ -109,7 +109,7 @@ Prior pin/locations source: /tmp/yang-collar.mLCOQp/packing-check.sh
 Local runner: /tmp/yang-local.5bzC63/uncross-check.sh
 Runner SHA256: a6244acb03583ffe05dd7c72a8b764e0120f677f1231c4d296c40295a8955569
 Only the new module and supplementary control were copied into the fresh scratch.
-BRIDGE=/home/drakestapleton/workspace/yang-lean-bridge
+BRIDGE=<SPARK_HOME>/workspace/yang-lean-bridge
 REPLICA=$BRIDGE/replica.Co3b44
 FREE=/tmp/yang-free-shell.3OPWVv
 SCRATCH=/tmp/yang-uncross.bTC72H

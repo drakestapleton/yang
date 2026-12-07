@@ -70,7 +70,7 @@ run|batch|check-conditional)
         shift 3
     fi
     if [ "$mode" != check-conditional ]; then name=yang-plaquette-$1-$2; fi
-    board="$HOME/handoffs/BOARD.md"
+    board="${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}"
     post() { flock "$board.lock" sh -c 'echo "$1" >> "$2"' sh "$(date -u +%FT%TZ) $1" "$board"; }
     post "QUEUE $name exclusive GB10, value measurements, lease 20m; contact via board"
     info=$(spark-window open "$name" --gb10 exclusive --quiet none --lease 20 --wait)

@@ -5,8 +5,8 @@
 set -eu
 MODE=${1:-check1}
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-REMOTE_DIR="/home/drakestapleton/workspace/yang-gb10"
-OMEGA_DIR="/home/drakestapleton/canon/omega-mv"
+REMOTE_DIR="${REMOTE_DIR:-$HOME/workspace/yang-gb10}"
+OMEGA_DIR="${OMEGA_DIR:-$HOME/canon/omega-mv}"
 
 echo "=== Syncing $ROOT -> spark:$REMOTE_DIR ==="
 ssh spark "mkdir -p '$REMOTE_DIR/src' '$REMOTE_DIR/proofs' '$REMOTE_DIR/build' '$REMOTE_DIR/evidence'"
@@ -43,11 +43,11 @@ if [ "$MODE" = "check1" ]; then
   "
   echo "=== Running ufbi_check1_gb10 on live GB10 under spark-window ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check1-gb10 to all: GB10 chip lock (lease 10m, --quiet none) for pure-OM-2 Zero-CUDA Check #1 4D scalar UV-divergence sweep (L=8..64)\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check1-gb10 to all: GB10 chip lock (lease 10m, --quiet none) for pure-OM-2 Zero-CUDA Check #1 4D scalar UV-divergence sweep (L=8..64)\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check1-gb10 --lease 10 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check1-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check1-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run '$REMOTE_DIR/build/ufbi_check1_gb10' > '$REMOTE_DIR/evidence/check1_gb10_run.tsv'
@@ -96,11 +96,11 @@ elif [ "$MODE" = "check3" ]; then
   "
   echo "=== Running ufbi_check3_gb10 on live GB10 under spark-window ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check3-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #3 4D SU(2) adversarial twisted-collar search\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check3-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #3 4D SU(2) adversarial twisted-collar search\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check3-gb10 --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check3-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check3-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run '$REMOTE_DIR/build/ufbi_check3_gb10' > '$REMOTE_DIR/evidence/check3_gb10_run.tsv'
@@ -148,11 +148,11 @@ elif [ "$MODE" = "check4" ]; then
   "
   echo "=== Running ufbi_check4_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check4-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #4 4D SU(2) exponential decay + 2-loop continuum scaling ladder\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check4-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #4 4D SU(2) exponential decay + 2-loop continuum scaling ladder\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check4-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check4-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check4-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check4-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check4_gb10 > $REMOTE_DIR/evidence/check4_gb10_run.tsv'
@@ -200,11 +200,11 @@ elif [ "$MODE" = "check5" ]; then
   "
   echo "=== Running ufbi_check5_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check5-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #5 contact-free decay + physically-scaled SU(2) continuum ladder + beta=6.0 gapless control\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check5-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #5 contact-free decay + physically-scaled SU(2) continuum ladder + beta=6.0 gapless control\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check5-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check5-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check5-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check5-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check5_gb10 > $REMOTE_DIR/evidence/check5_gb10_run.tsv'
@@ -236,11 +236,11 @@ elif [ "$MODE" = "check6" ]; then
   "
   echo "=== Running ufbi_check6_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check6-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #6 high-stats 512-sweep 3-point scaled continuum ladder L=8,12,16 + beta=6.0 control + scaled Wave-3 observable\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check6-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #6 high-stats 512-sweep 3-point scaled continuum ladder L=8,12,16 + beta=6.0 control + scaled Wave-3 observable\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check6-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check6-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check6-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check6-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check6_gb10 > $REMOTE_DIR/evidence/check6_gb10_run.tsv'
@@ -272,11 +272,11 @@ elif [ "$MODE" = "check7" ]; then
   "
   echo "=== Running ufbi_check7_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check7-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #7 smooth k=0 IR collars + UV-regular Wave-3 observable\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check7-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #7 smooth k=0 IR collars + UV-regular Wave-3 observable\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check7-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check7-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check7-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check7-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check7_gb10 > $REMOTE_DIR/evidence/check7_gb10_run.tsv'
@@ -308,11 +308,11 @@ elif [ "$MODE" = "check8" ]; then
   "
   echo "=== Running ufbi_check8_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check8-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #8 Phase-II multi-scale gauge-covariant block-spin RG flow (16^4 -> 8^4 -> 4^4)\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check8-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #8 Phase-II multi-scale gauge-covariant block-spin RG flow (16^4 -> 8^4 -> 4^4)\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check8-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check8-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check8-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check8-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check8_gb10 > $REMOTE_DIR/evidence/check8_gb10_run.tsv'
@@ -344,11 +344,11 @@ elif [ "$MODE" = "check9" ]; then
   "
   echo "=== Running ufbi_check9_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check9-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #9 (12-pt beta=0.10..10.0 calibration + 16^4 blocked-action tomography + k=3 32^4 RG flow)\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check9-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #9 (12-pt beta=0.10..10.0 calibration + 16^4 blocked-action tomography + k=3 32^4 RG flow)\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check9-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check9-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check9-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check9-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check9_gb10 > $REMOTE_DIR/evidence/check9_gb10_run.tsv'
@@ -380,11 +380,11 @@ elif [ "$MODE" = "check10" ]; then
   "
   echo "=== Running ufbi_check10_gb10 on live GB10 under spark-window + spark-receipt ==="
   ssh spark "set -eu
-    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check10-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #10 (exact S^3 Schwinger-Dyson 5-operator Hamiltonian tomography on 16^4 and 32^4)\" >> ~/handoffs/BOARD.md
+    echo \"\$(date -u +%FT%H:%MZ) CLAIM agy-yang ufbi-check10-gb10 to all: GB10 chip lock (lease 15m, --quiet none) for pure-OM-2 Zero-CUDA Check #10 (exact S^3 Schwinger-Dyson 5-operator Hamiltonian tomography on 16^4 and 32^4)\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     WID=\$(spark-window open ufbi-check10-gb10 --wait --lease 15 --gb10 exclusive --quiet none | tail -n 1)
     cleanup() {
       spark-window close \"\$WID\" >/dev/null 2>&1 || true
-      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check10-gb10: done, GPU idle\" >> ~/handoffs/BOARD.md
+      echo \"\$(date -u +%FT%H:%MZ) RELEASE agy-yang ufbi-check10-gb10: done, GPU idle\" >> ${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}
     }
     trap cleanup EXIT
     spark-window run spark-receipt ufbi-check10-gb10 --idle 5 -- sh -c '$REMOTE_DIR/build/ufbi_check10_gb10 > $REMOTE_DIR/evidence/check10_gb10_run.tsv'

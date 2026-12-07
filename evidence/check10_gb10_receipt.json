@@ -1,6 +1,6 @@
 {
  "name": "ufbi-check10-gb10",
- "cmd": "sh -c /home/drakestapleton/workspace/yang-gb10/build/ufbi_check10_gb10 > /home/drakestapleton/workspace/yang-gb10/evidence/check10_gb10_run.tsv",
+ "cmd": "sh -c <SPARK_HOME>/workspace/yang-gb10/build/ufbi_check10_gb10 > <SPARK_HOME>/workspace/yang-gb10/evidence/check10_gb10_run.tsv",
  "exit": 0,
  "git_head": null,
  "start": "2026-11-22T22:22:01.201171Z",

@@ -14,8 +14,14 @@ defaultTargets = [
   "SU3BalabanMultiStepSymanzikMayer",
   "SU3BalabanNonlocalCovSaddleMayer",
   "SU3BalabanPolymerLocalizedLFCluster",
+  "SU3BalabanUnconditionalChromaticPeierls",
+  "SU3BalabanSaddleDetBoundaryMayer",
+  "SU3BalabanNonGaussianQuarticBridge",
+  "SU3BalabanMultiScaleIteratedClosure",
   "SU3BlockDSW1Gap",
-  "SU3OperatorGapBridge"
+  "SU3OperatorGapBridge",
+  "SU3UVFloorWave4Law",
+  "SU3IRGapPlaq4V4Law"
 ]
 
 [leanOptions]
@@ -273,4 +279,12 @@ srcDir = "proofs"
 
 [[lean_lib]]
 name = "RefinerySeal"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3UVFloorWave4Law"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "SU3IRGapPlaq4V4Law"
 srcDir = "proofs"

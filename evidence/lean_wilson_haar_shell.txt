@@ -46,9 +46,9 @@ alone proves inner-field invariance is needed for the signed full-product result
 Verification command actually run (2026-11-23T13:06:53Z to 13:07:07Z):
   scp proofs/WilsonReplicaHaar.lean spark:/tmp/yang-haar-lean.VmYtPJ/
   ssh spark 'export PATH=$HOME/.elan/bin:$PATH;
-    cd /home/drakestapleton/workspace/yang-lean-bridge;
+    cd <SPARK_HOME>/workspace/yang-lean-bridge;
     lake env sh -ec '\''
-      export LEAN_PATH=/tmp/yang-haar-lean.VmYtPJ:/tmp/yang-vertex-lean.dmlPXk:/home/drakestapleton/workspace/yang-lean-bridge/replica.Co3b44:$LEAN_PATH
+      export LEAN_PATH=/tmp/yang-haar-lean.VmYtPJ:/tmp/yang-vertex-lean.dmlPXk:<SPARK_HOME>/workspace/yang-lean-bridge/replica.Co3b44:$LEAN_PATH
       cd /tmp/yang-haar-lean.VmYtPJ
       taskset -c 0,1 nice -n 10 lean -o WilsonReplicaHaar.olean WilsonReplicaHaar.lean
     '\'''

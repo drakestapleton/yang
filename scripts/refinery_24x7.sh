@@ -8,8 +8,8 @@ set -eu
 MODE="${1:-verify}"
 ROUNDS="${2:-20000}"
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-REMOTE_DIR="/home/drakestapleton/workspace/yang-gb10"
-OMEGA_DIR="/home/drakestapleton/canon/omega-mv"
+REMOTE_DIR="${REMOTE_DIR:-$HOME/workspace/yang-gb10}"
+OMEGA_DIR="${OMEGA_DIR:-$HOME/canon/omega-mv}"
 OMC_PIN="28fca13d44054e26f78c33d1753fd5c005d08e9144d95985c90bd75b60885072"
 
 echo "=== [1/4] Syncing refinery sources & proofs to spark:$REMOTE_DIR ==="
@@ -66,7 +66,7 @@ if [ "$MODE" = "daemon" ]; then
     cat > '$REMOTE_DIR/scripts/refinery_loop_remote.sh' << 'EOF'
 #!/bin/sh
 set -eu
-REMOTE_DIR=/home/drakestapleton/workspace/yang-gb10
+REMOTE_DIR="${REMOTE_DIR:-$HOME/workspace/yang-gb10}"
 LOG_DIR=\$REMOTE_DIR/evidence/refinery
 mkdir -p \"\$LOG_DIR\"
 round=1

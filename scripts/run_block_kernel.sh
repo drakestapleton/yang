@@ -36,7 +36,7 @@ batch|synthesis)
         [ "$#" -eq 0 ] || exit 64
     fi
     d=$(mktemp -d "$out/batch.XXXXXX")
-    post() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >> "$HOME/handoffs/BOARD.md"; }
+    post() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >> "${GPU_LOCK_BOARD:-/tmp/gpu_lock_board.md}"; }
     name=yang-check10-kernel
     post "REQUEST $name; finite $mode, up to 15 minutes"
     info=$(spark-window open "$name" --gb10 exclusive --quiet none --lease 15 --wait)
