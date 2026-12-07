@@ -264,6 +264,10 @@ name = "SU3BalabanNonGaussianQuarticBridge"
 srcDir = "proofs"
 
 [[lean_lib]]
+name = "SU3BalabanMultiScaleIteratedClosure"
+srcDir = "proofs"
+
+[[lean_lib]]
 name = "UfbiMassGap"
 srcDir = "proofs"
 
