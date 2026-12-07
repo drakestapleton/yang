@@ -1,0 +1,44 @@
+=== SU3_UV_FLOOR_WAVE5B_LW_SYMANZIK_AND_32SH_PEIERLS (ZERO-FLOAT OM-2, SCALE=10^12) ===
+ARITH_SELF_CHECK: expm15_lo=305901 expm15_hi=305904 ln199_lo=688134638720 ln199_hi=688134638752 ln318_lo=3459466289768 ln318_hi=3459466289806
+PILLAR_5C_LW_VS_WILSON_THOMSON: action=0 M_scope=3 max_div_err=0 max_gii=211350 trace_gram=3324223 cub_c_x1000=1111 quart_c_x100=10129 jac_c_x100=1651
+PILLAR_5C_LW_VS_WILSON_THOMSON: action=0 M_scope=2 max_div_err=0 max_gii=212496 trace_gram=3331141 cub_c_x1000=1119 quart_c_x100=10092 jac_c_x100=1658
+PILLAR_5C_LW_VS_WILSON_THOMSON: action=0 M_scope=1 max_div_err=0 max_gii=243673 trace_gram=3491499 cub_c_x1000=1275 quart_c_x100=9328 jac_c_x100=1838
+PILLAR_5C_LW_VS_WILSON_THOMSON: action=1 M_scope=3 max_div_err=0 max_gii=166920 trace_gram=2609561 cub_c_x1000=532 quart_c_x100=3129 jac_c_x100=1019
+PILLAR_5C_LW_VS_WILSON_THOMSON: action=1 M_scope=2 max_div_err=0 max_gii=167252 trace_gram=2612655 cub_c_x1000=533 quart_c_x100=3122 jac_c_x100=1021
+PILLAR_5C_LW_VS_WILSON_THOMSON: action=1 M_scope=1 max_div_err=0 max_gii=180458 trace_gram=2599474 cub_c_x1000=510 quart_c_x100=2184 jac_c_x100=1019
+PILLAR_5C_LW_STIFFENING_RATIO: M_scope=3 tr_pct=785 cub_pct=478 quart_pct=308 jac_pct=617
+PILLAR_5C_LW_STIFFENING_RATIO: M_scope=2 tr_pct=784 cub_pct=476 quart_pct=309 jac_pct=615
+PILLAR_5C_LW_STIFFENING_RATIO: M_scope=1 tr_pct=744 cub_pct=400 quart_pct=234 jac_pct=554
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=2 mode=1 delta=125 bud=1 min_beta=37 winner=1 schur_bonus_sc=178477805986 ln_act_sc=14536582627094 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=4 mode=1 delta=125 bud=1 min_beta=34 winner=1 schur_bonus_sc=191151100434 ln_act_sc=14930942698257 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=8 mode=1 delta=125 bud=1 min_beta=31 winner=2 schur_bonus_sc=205666688675 ln_act_sc=14883858687875 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=16 mode=1 delta=125 bud=1 min_beta=29 winner=2 schur_bonus_sc=216556027981 ln_act_sc=14277958132636 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=32 mode=1 delta=125 bud=1 min_beta=28 winner=2 schur_bonus_sc=222413823810 ln_act_sc=13932297590280 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=0 mode=1 delta=125 bud=1 min_beta=28 winner=2 schur_bonus_sc=222413823810 ln_act_sc=14820449135317 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=2 mode=1 delta=100 bud=1 min_beta=47 winner=1 schur_bonus_sc=146201276091 ln_act_sc=14290646922362 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=16 mode=1 delta=100 bud=1 min_beta=36 winner=2 schur_bonus_sc=182518290787 ln_act_sc=13892050932876 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=0 mode=1 delta=100 bud=1 min_beta=35 winner=2 schur_bonus_sc=186738875054 ln_act_sc=14868270919294 ln_bud_sc=13879515887970
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=16 mode=2 delta=125 bud=2 min_beta=26 winner=2 schur_bonus_sc=0 ln_act_sc=11429255696169 ln_bud_sc=10358689272576
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=0 mode=2 delta=125 bud=2 min_beta=24 winner=2 schur_bonus_sc=0 ln_act_sc=10545285507736 ln_bud_sc=10358689272576
+PILLAR_5D_32SH_SCHUR_PEIERLS: L=0 mode=2 delta=100 bud=2 min_beta=30 winner=2 schur_bonus_sc=0 ln_act_sc=10764460398826 ln_bud_sc=10358689272576
+PILLAR_5D_32SH_COUPLED_AXIAL: L=2 theta_milli=500 delta=125 min_beta=30 proved_6plf_sc=7755055306
+PILLAR_5D_32SH_COUPLED_AXIAL: L=4 theta_milli=500 delta=125 min_beta=27 proved_6plf_sc=8413339474
+PILLAR_5D_32SH_COUPLED_AXIAL: L=8 theta_milli=500 delta=125 min_beta=24 proved_6plf_sc=9680038348
+PILLAR_5D_32SH_COUPLED_AXIAL: L=16 theta_milli=500 delta=125 min_beta=23 proved_6plf_sc=6575349741
+PILLAR_5D_32SH_COUPLED_AXIAL: L=0 theta_milli=500 delta=125 min_beta=22 proved_6plf_sc=4881077615
+PILLAR_5D_32SH_COUPLED_AXIAL: L=2 theta_milli=500 delta=100 min_beta=38 proved_6plf_sc=12472865835
+PILLAR_5D_32SH_COUPLED_AXIAL: L=16 theta_milli=500 delta=100 min_beta=28 proved_6plf_sc=14230231823
+PILLAR_5D_32SH_COUPLED_AXIAL: L=0 theta_milli=500 delta=100 min_beta=26 proved_6plf_sc=18491108017
+PILLAR_5D_32SH_COUPLED_D504_FP: L=2 delta=125 min_beta=34
+PILLAR_5D_32SH_COUPLED_D504_FP: L=4 delta=125 min_beta=33
+PILLAR_5D_32SH_COUPLED_D504_FP: L=16 delta=125 min_beta=33
+PILLAR_5D_32SH_COUPLED_D504_FP: L=0 delta=125 min_beta=33
+PILLAR_5D_32SH_COUPLED_D504_FP: L=16 delta=100 min_beta=34
+PILLAR_5D_32SH_COUPLED_D504_FP: L=0 delta=100 min_beta=33
+NEG_CTRL_W5B_1_LW_STRICTLY_STIFFENS_WILSON_ALLM: w_cub=1111 lw_cub=532 w_q=10129 lw_q=3129 pass=1
+NEG_CTRL_W5B_2_TAMPER_LW_FLOW_BREAKS_ZERO_DIV: clean3=0 pert3=1 clean2=0 pert2=1 pass=1
+NEG_CTRL_W5B_3_BAD_C1_NEG13_BREAKS_SOS: c1_lw_diag_x12=101 c1_bad_diag_x12=33 pass=1
+NEG_CTRL_W5B_4_SCHUR_XLO_BOUNDED_AND_POS: xlo30_sc=18494244159 asym30_sc=22222222222 bon30_sc=210979496553 pass=1
+NEG_CTRL_W5B_5_32SH_REJECTS_BETA15: b15_ok=0 pass=1
+NEG_CTRL_W5B_6_HONEST_BETA6_OPEN: lw_sf6_sc=974722222223 ax6_ok=0 p6_ok=0 pass=1
+ALL_WAVE5B_GATES_PASS=1

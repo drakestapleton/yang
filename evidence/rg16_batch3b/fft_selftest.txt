@@ -1,0 +1,10 @@
+=== 4D SU(3) 1-PFLOP GB10 LIVE-GPU-BUNDLE 4D-FFT NONLOCAL MAYER & CHROMATIC PEIERLS ENGINE (16^4->2^4) (PURE OM-2) ===
+SELF_TEST_BEGIN
+  T1_gellmann_parseval_err=1.332268e-15 fft4d_rt_err=1.110223e-15 fft4d_pars_err=1.421085e-14
+  T2_landau_thetaLG=9.686079e-19 ward_DL_over_DT_max=1.151036e-15
+  T3_wilson_invfft_c0_err=2.842171e-14 c1_err=3.552714e-15 cge2_max=3.552714e-15 e11_err=1.543210e-14
+  T4_5loop_pars_max_err=4.404571e-20 abelian_quad_cancel_max=1.563770e-05
+  T5_3step_cold_err=0.000000e+00 gauge_inv_err=1.110223e-16
+  T6_dist4_loc_hyp=0.000000e+00 ape2_leak=1.306839e-04
+  T7_chi8_err=5.551115e-17 bfs_ring_sw=81.000000 blk_sw=40.000000 chr_err=0.000000e+00
+SELF_TEST_PASS all_exact_checks=7/7

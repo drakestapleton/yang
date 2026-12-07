@@ -1,0 +1,12 @@
+=== PRE-RUN TELEMETRY ===
+Mon Dec  7 08:53:15 PM UTC 2026
+PID_PRE=194864 NVIDIA_MODS=0 DMESG_BASE=1527 XID_PRE=0
+1796676791,2026-12-07T14:53:11-06:00,60,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,10.23,76539944,0,3
+1796676793,2026-12-07T14:53:13-06:00,60,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,9.81,76149532,0,3
+1796676795,2026-12-07T14:53:15-06:00,60,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,9.81,76038660,0,3
+=== POST-RUN TELEMETRY ===
+Mon Dec  7 09:32:14 PM UTC 2026
+1796679128,2026-12-07T15:32:08-06:00,70,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,10.46,75891644,0,3
+1796679131,2026-12-07T15:32:11-06:00,70,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,10.46,75876460,0,3
+1796679133,2026-12-07T15:32:13-06:00,70,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,NVIDIA-SMIhasfailedbecauseitcouldn'tcommunicatewiththeNVIDIAdriver.MakesurethatthelatestNVIDIAdriverisinstalledandrunning.,10.46,75903076,0,3
+TELEMETRY_AUDIT rc=0 PID_PRE=194864 PID_POST=194864 NVIDIA_MODS=0 DMESG_BASE=1527 DMESG_AFTER=1538 XID_PRE=0 XID_POST=0 XID_DELTA=0 scope=FULL_WORKLOAD_GPU_PASS workload_kind=gemm payload_bytes=40501248 max_launch_payload_bytes=10125312 gemm_shape=4x1536x1536x112
