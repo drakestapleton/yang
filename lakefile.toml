@@ -260,6 +260,10 @@ name = "SU3BalabanSaddleDetBoundaryMayer"
 srcDir = "proofs"
 
 [[lean_lib]]
+name = "SU3BalabanNonGaussianQuarticBridge"
+srcDir = "proofs"
+
+[[lean_lib]]
 name = "UfbiMassGap"
 srcDir = "proofs"
 
