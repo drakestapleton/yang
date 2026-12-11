@@ -1,0 +1,28 @@
+=== SU(3) 4-LINK PLAQUETTE UNIFORM ALL-NON-ABELIAN LOWER BOUND v10 (ZERO-MC CERTIFIED OM-2) ===
+  weyl=96x96(M=9216) schur_poly(L1=10,L2=16+degBucket,maxM=6) W10=Irrep15Split+Z3TrialityV15+IrrepSplitM2M3+HSE6E8M1+c10Split
+
+[S0] EXACT HAAR, ANALYTIC WIRTINGER SCHUR & CHOLESKY SELF-TESTS (beta=0.8345)
+  haar=1.000000 <|chi3|^2>=1.000000 <Re(chi6)^2>=0.500000 <chi8^2>=1.000000
+  Z_weyl(+5b/3)=1.784759 Z_schur_iv=[1.784759, 1.784759]
+  +5b/3 I3: kap3_hi=0.2927 kap6_hi=0.0640 kap8_hi=0.0803 V3_hi=1.3622
+  Z_weyl(-5b/3)=1.462991 Z_schur_iv=[1.462991, 1.462991]
+  -5b/3 I3: V3_hi=1.6651
+
+[S1] CONTINUOUS-INTERVAL CERTIFIED 4D PHYSICAL POLYTOPE & QUADRATIC-G2 2-STAGE ANOVA (ALL beta in [bLo,bHi] vs 5/6)
+  [bLo,   bHi]   | L2_hi  kap3   kapHi  E6_hi  V3_hi  wNeg   | r01_hi rAB_hi rOpp   rOv    r13    rPair  g2_lo  | gamma_P_lo  boxes | verdict
+  1.0905, 1.1000 | 6.9849 0.3924 0.2324 3.3248 1.6900 0.6945 | 0.2097 0.1468 0.1626 0.0675 0.1330 0.0207 1.4790 | 0.857120 1331158 | CERTIFIED_ABOVE_5/6
+    diag: r01g=0.2540 r01nc=0.2097 V6=5.1186 V8=5.5165 eps1=0.0689 vMin=0.0357 14*r01=2.9362 tempG42=0.009017
+
+[S2] EXACT 6-DIGIT LEAN-4 CERTIFICATE DUMP (4D-ball & 2D-Weyl bounds per rung)
+  [bLo,   bHi]   | L2       k3       k6       k8       E10      V3       E6       wNeg     | c0L      c3H      c6H      c8H      tail6    tail10   cHi
+  1.0905, 1.1000 | 6.984895 0.392391 0.137461 0.165982 1.080652 1.689998 3.324774 0.694509 | 1.035637 0.069044 0.003443 0.004876 0.002407 0.000032 0.004876
+
+[S2b] EXACT 6-DIGIT LEAN-4 V3-UPGRADE CERTIFICATE DUMP (per-box irrep/no-chimera/vMin/priors)
+  [bLo,   bHi]   | E6_6     E8       E8p      V6b      V8b      m1b      A1b      S1b      vMin     R01b     B13b     | Z2p      V33p     V63p     V83p     L23p
+  1.0905, 1.1000 | 1.029440 1.293335 2.354825 5.118644 5.516542 0.782129 0.182293 0.177205 0.035664 0.209732 0.126867 | 0.832160 1.212614 1.171229 1.207959 1.092833
+
+[S2c] EXACT 6-DIGIT LEAN-4 V5 DECUPLET SPLIT CERTIFICATE DUMP (c10L, c10H, tail15, c15)
+  [bLo,   bHi]   | c10L     c10H     tail15   c15
+  1.0905, 1.1000 | 0.000137 0.000137 0.000028 0.000249
+
+SU3_PLAQ4_UNIF_LB_V5_STATUS=PASS checks_passed=12

@@ -68,7 +68,7 @@ if [ ! -x "$LEAN_BIN" ]; then
 fi
 TMP_AX="$(mktemp -d)"
 trap 'rm -rf "$TMP_AX"' EXIT
-for mod in proofs/UfbiMassGap.lean proofs/RefinerySeal.lean proofs/SU3UVFloorWave4Law.lean proofs/SU3IRGapPlaq4V4Law.lean; do
+for mod in proofs/UfbiMassGap.lean proofs/RefinerySeal.lean proofs/SU3UVFloorWave4Law.lean proofs/SU3IRGapPlaq4V4Law.lean proofs/SU3Wave10CanyonCompanion.lean; do
   "$LEAN_BIN" -DwarningAsError=true "$mod" > "$TMP_AX/out.ax" 2>&1
   if grep -qE 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' "$TMP_AX/out.ax"; then
     echo "FAIL: disallowed axiom in $mod" >&2

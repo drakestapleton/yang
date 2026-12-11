@@ -1,0 +1,14 @@
+'SU3Wave10CanyonCompanion.thm_01_wave10_uv_unit_disk_sub14_certificates' does not depend on any axioms
+'SU3Wave10CanyonCompanion.thm_02_wave10_uv_half_fp_sub15_certificates' does not depend on any axioms
+'SU3Wave10CanyonCompanion.thm_03_maxwell4d_pointwise_gauge_cancellation_int' depends on axioms: [propext, Quot.sound]
+'SU3Wave10CanyonCompanion.thm_04_su3_irrep15_decomposition_and_triality' does not depend on any axioms
+'SU3Wave10CanyonCompanion.thm_05_su3_haar_max_diff_le_two_p2' depends on axioms: [propext, Quot.sound]
+'SU3Wave10CanyonCompanion.thm_06_wave10_triple_ir_records_and_canyon_int' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_01_beta12_and_half13_rejected' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_02_drop_4d_to_3d_fails_both' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_03_schatten10_sharp_at_2_m1_m1' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_04_haar_cubic_sharp_at_1_m1_0' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_05_ir_unfixed_crosses_at_11380' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_06_ir_opnorm_crosses_at_11050' does not depend on any axioms
+'SU3Wave10CanyonCompanion.neg_ctrl_w10_07_ir_deg14_crosses_at_06780' does not depend on any axioms
+'SU3Wave10CanyonCompanion.NEG_CTRL_W10_HONEST_BETA6_OPEN' does not depend on any axioms

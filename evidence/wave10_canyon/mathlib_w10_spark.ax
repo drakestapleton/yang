@@ -1,0 +1,61 @@
+'YangMills.SU3Wave10CanyonClosure.maxwell4d_pointwise_gauge_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_traceless_p3_sq_le_p2_cube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_traceless_schatten6_8_10_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_haar_jacobian_diff_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.one_clique_partition_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.one_clique_unit_disk_nonvanishing_and_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_fierz_4link_and_3link_es4_independent_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_wave10_uv_unit_disk_at_13_and_half_at_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_irrep15_character_and_tail_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_z3_triality_v15_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.su3_wave10_triple_ir_records_and_canyon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_01_unit_disk_sharp_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_02_beta12_unit_and_beta13_half_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_03_drop_4d_maxwell_fails_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_04_schatten10_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_05_haar_cubic_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_06_ir_unfixed_crosses_at_11380' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_07_ir_opnorm_crosses_at_11050' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_08_ir_deg14_crosses_at_06780' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.neg_ctrl_w10_09_dbdry504_beta28_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.SU3Wave10CanyonClosure.NEG_CTRL_W10_HONEST_BETA6_OPEN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
