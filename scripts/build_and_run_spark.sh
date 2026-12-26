@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Sync yang/ to Spark, compile pure seeded-OM-2 binaries with ~/canon/omega-mv/seed/out/omc,
 # and run under spark-window with BOARD.md CLAIM/RELEASE discipline.
 set -eu

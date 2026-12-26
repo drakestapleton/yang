@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Safe VFIO M2 cutover & 24/7 Refinery launch script for spark-b87b.
 # Enforces:
 #   1) Zero active SU4SharpL1SOS.lean proof on Spark (refuses to interrupt active Lean work)

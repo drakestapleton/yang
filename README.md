@@ -213,8 +213,8 @@ sh scripts/build_and_run_spark.sh openai_bridge
 
 ## 7. License, Trade Names & Provenance
 
-- **License:** [Apache-2.0 WITH LLVM-exception](LICENSE) (exact SHA-256 `c4cdd93ac70fe25b664c71dff5380032ad3d6b0b4474c43ad4d0edf7c7881fb2`).
-- **Trade-Name Reservation:** See [NOTICE](NOTICE) (Apache-2.0 Section 6 reservation for `AienOS`, `Aien`, `aienux`, `Interplane`, `Interplane Strand Exchange`, `Omega Helix`, `Omegese`, `HopBot`, and `Omega Studio`).
+- **License:** [MIT License](LICENSE) for first-party software and bundled docs (see [NOTICE](NOTICE) for scope and other items).
+- **Trade-Name Reservation:** See [NOTICE](NOTICE) (reservation for `AienOS`, `Aien`, `aienux`, `Interplane`, `Interplane Strand Exchange`, `Omega Helix`, `Omegese`, `HopBot`, and `Omega Studio`).
 - **Repository Visuals:** Bespoke emblem [assets/profile.jpg](assets/profile.jpg) and social preview card [assets/social-preview.jpg](assets/social-preview.jpg). Zero analytics, zero trackers, zero third-party script or image loads.
 - **Provenance & AI Tooling Disclosure:** M. Drake Stapleton is the sole human author; AI coding and verification assistants were used as non-author software tooling during proof development and audit, with every mathematical theorem independently kernel-checked by Lean 4 and every pure-`OM-2` certifier verified deterministically across Apple Silicon ARM64 and DGX Spark AArch64.
 

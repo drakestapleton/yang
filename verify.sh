@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Standalone fast offline verifier for the `yang` repository (< 15s on macOS ARM64 or Linux AArch64).
 # Checks canonical LICENSE/NOTICE, zero-C purity, pinned refinery SHA256SUMS, all 4 standalone
 # zero-Mathlib Lean 4 proofs (0 sorry, 0 native_decide, -DwarningAsError=true), and (when `omc` is
@@ -11,12 +11,12 @@ cd "$ROOT"
 
 echo "=== [1/5] Canonical LICENSE, NOTICE & Zero-C Purity ==="
 LIC_SHA="$(shasum -a 256 LICENSE | awk '{print $1}')"
-EXP_LIC="c4cdd93ac70fe25b664c71dff5380032ad3d6b0b4474c43ad4d0edf7c7881fb2"
+EXP_LIC="610fb442aefb71c9272d5b4b2cf484107e033c31d0c9fb7607cb2ec59e97f6cb"
 if [ "$LIC_SHA" != "$EXP_LIC" ]; then
   echo "FAIL: LICENSE SHA-256 mismatch ($LIC_SHA != $EXP_LIC)" >&2
   exit 1
 fi
-echo "  LICENSE: Apache-2.0 WITH LLVM-exception ($LIC_SHA) OK"
+echo "  LICENSE: MIT ($LIC_SHA) OK"
 if [ ! -f NOTICE ]; then
   echo "FAIL: missing NOTICE" >&2
   exit 1

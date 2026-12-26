@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Build and verify the pure seeded-OM-2 Formula & Kernel Refinery + Lean 4 Sealer on Spark.
 # Zero C, zero gcc, zero CUDA, zero nvidia.ko, zero custom .ko.
 # Respects any active Lean job on cores 0-1 (pins refinery work to cores 2-19, nice 10).
