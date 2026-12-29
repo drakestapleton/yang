@@ -12,7 +12,7 @@
 
 Think of the Yang–Mills mass gap problem as trying to bridge a canyon between two cliffs: at strong coupling (small $\beta$, where lattice plaquettes fluctuate wildly) one can prove a mass gap by expansion methods, and at weak coupling (large $\beta$, where fields are nearly flat) Balaban's renormalization group controls the theory across scales. What makes this problem hard is the **intermediate crossover canyon** around $\beta \approx 6.0$ and the **continuum limit $a \to 0$**. This repository makes both cliffs completely machine-checked, shrinks the fixed-spacing 4D $SU(3)$ canyon from **`> 10^{37}×`** down to **`11.48×`** (`[1.1320, 13]` on unfixed 4-link + UV unit-disk, **`11.82×`** on `[1.1000, 13]` ALL-$L \ge 3$ temporal-gauge op-norm + UV unit-disk, and **`12.37×`** on `[1.1320, 14]` apples-to-apples $S < 1/2$), stages deterministic Loop 2 distributed verification work units targeting the remaining **`(1.1320, 13)` analytic canyon** and **$L > 12$ bipartite peeling**, and leaves physical $\beta = 6.0$ and the Clay Millennium continuum limit **$a \to 0$ explicitly OPEN**.
 
-Connected repository of [omega-mv](https://interplane.io/drakestapleton/omega-mv) (pinned at `3f2c70dc5`, `seed/out/omc` SHA-256 `708fdc0f81866594ed6df2f492b7a8a6bc7456f2d733a838b7f840549ebba6c3`). Author: **M. Drake Stapleton** (sole human author; AI verification harness tooling disclosed via provenance notes).
+Connected repository of [omega-mv](https://github.com/drakestapleton/omega-mv) (pinned at `3f2c70dc5`, `seed/out/omc` SHA-256 `708fdc0f81866594ed6df2f492b7a8a6bc7456f2d733a838b7f840549ebba6c3`). Author: **M. Drake Stapleton** (sole human author; AI verification harness tooling disclosed via provenance notes).
 
 ---
 
@@ -43,7 +43,7 @@ Connected repository of [omega-mv](https://interplane.io/drakestapleton/omega-mv
 Verifies canonical `LICENSE` SHA-256, zero-C purity, pinned refinery `SHA256SUMS.txt`, zero-`sorry`/zero-`native_decide` static audit across all `113` Lean 4 files, kernel-compiles all 4 standalone zero-Mathlib Lean 4 proofs with `-DwarningAsError=true` (`UfbiMassGap`, `RefinerySeal`, `SU3UVFloorWave4Law`, `SU3IRGapPlaq4V4Law` — `71` `#print axioms`), and (if `omc` is installed) compiles & runs the zero-float Wave 4 UV verifier checking bit-exact SHA-256 `e435437a...`:
 
 ```sh
-git clone https://interplane.io/drakestapleton/yang.git   # mirror: https://github.com/drakestapleton/yang.git
+git clone https://github.com/drakestapleton/yang.git
 cd yang
 sh verify.sh
 ```
@@ -214,7 +214,7 @@ sh scripts/build_and_run_spark.sh openai_bridge
 ## 7. License, Trade Names & Provenance
 
 - **License:** [MIT License](LICENSE) for first-party software and bundled docs (see [NOTICE](NOTICE) for scope and other items).
-- **Trade-Name Reservation:** See [NOTICE](NOTICE) (reservation for `AienOS`, `Aien`, `aienux`, `Interplane`, `Interplane Strand Exchange`, `Omega Helix`, `Omegese`, `HopBot`, and `Omega Studio`).
+- **Trade-Name Reservation:** See [NOTICE](NOTICE) (reservation for `AienOS`, `Aien`, `aienux`, `Omega Helix`, `Omegese`, `HopBot`, and `Omega Studio`).
 - **Repository Visuals:** Bespoke emblem [assets/profile.jpg](assets/profile.jpg) and social preview card [assets/social-preview.jpg](assets/social-preview.jpg). Zero analytics, zero trackers, zero third-party script or image loads.
 - **Provenance & AI Tooling Disclosure:** M. Drake Stapleton is the sole human author; AI coding and verification assistants were used as non-author software tooling during proof development and audit, with every mathematical theorem independently kernel-checked by Lean 4 and every pure-`OM-2` certifier verified deterministically across Apple Silicon ARM64 and DGX Spark AArch64.
 
